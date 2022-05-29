@@ -71,23 +71,98 @@ func (q *Queries) GetAccount(ctx context.Context, id int64) (Accounts, error) {
 
 ### Unit Test
 ```bash
-{
-    name:      "OK",
-    accountID: account.ID,
-    buildStubs: func(store *mockdb.MockStore) {
-        store.EXPECT().
-            // mock으로 테스트할 function 이름.
-            //
-            GetAccount(gomock.Any(), gomock.Eq(account.ID)). // account.ID를 argument로 받는 store.GetAccount함수가 call 되길 예상함.
-            Times(1).                                        // 위의 함수가 call 되는 횟수 예상
-            Return(account, nil)                             // test function의 return 값 예상, 실제 GetAccount에서 account.ID로 검색했을 때 account구조체와 nil에러를 반환받기를 원함.
-    },
-    checkResponse: func(t *testing.T, recorder *httptest.ResponseRecorder) {
-        require.Equal(t, http.StatusOK, recorder.Code)
-        requireBodyMatchAccount(t, recorder.Body, account)
-    },
+testCases := []struct {
+		name          string
+		accountID     int64
+		buildStubs    func(store *mockdb.MockStore)
+		checkResponse func(t *testing.T, recorder *httptest.ResponseRecorder)
+	}{
+		{
+			name:      "OK",
+			accountID: account.ID,
+			buildStubs: func(store *mockdb.MockStore) {
+				store.EXPECT().
+					// mock으로 테스트할 function 이름.
+					GetAccount(gomock.Any(), account.ID). // 특정 ID를 argument로 받는 store.GetAccount함수가 call 되길 예상함.
+					Times(1).                             // 위의 함수가 call 되는 횟수 예상
+					Return(account, nil)                  // test function의 return 값 예상.
+			},
+			checkResponse: func(t *testing.T, recorder *httptest.ResponseRecorder) {
+				require.Equal(t, http.StatusOK, recorder.Code) // 200 http Response 반환
+				requireBodyMatchAccount(t, recorder.Body, account)
+			},
+		},
+		{
+			name:      "NotFound",
+			accountID: int64(10002),
+			buildStubs: func(store *mockdb.MockStore) {
+				store.EXPECT().
+					GetAccount(gomock.Any(), int64(10002)). // 특정 ID를 argument로 받는 store.GetAccount함수가 call 되길 예상함.
+					Times(1).                               // 위의 함수가 call 되는 횟수 예상
+					Return(db.Accounts{}, sql.ErrNoRows)    // 빈 Accounts구조체 및 ErrNoRows 에러 반환 예상.
+			},
+			checkResponse: func(t *testing.T, recorder *httptest.ResponseRecorder) {
+				require.Equal(t, http.StatusNotFound, recorder.Code) // 404 ERROR http Response반환
+			},
+		},
+		{
+			name:      "BadReqeust",
+			accountID: int64(-1),
+			buildStubs: func(store *mockdb.MockStore) {
+				store.EXPECT().
+					GetAccount(gomock.Any(), int64(-1)).
+					// 애초에 id min=1로 설정해두었기에, unmarshelling할 때 오류가 뜸으로 GetAccount가 실행이 안됨.
+					//따라서 0으로 설정
+					Times(0)
 
-},
+			},
+			checkResponse: func(t *testing.T, recorder *httptest.ResponseRecorder) {
+				require.Equal(t, http.StatusBadRequest, recorder.Code) // 404 ERROR http Response반환
+			},
+		},
+		{
+			name:      "InternalServerError",
+			accountID: account.ID,
+			buildStubs: func(store *mockdb.MockStore) {
+				store.EXPECT().
+					GetAccount(gomock.Any(), account.ID).  // 특정 ID를 argument로 받는 store.GetAccount함수가 call 되길 예상함.
+					Times(1).                              // 위의 함수가 call 되는 횟수 예상
+					Return(db.Accounts{}, sql.ErrConnDone) // 빈 Accounts구조체 및 ErrNoRows 에러 반환 예상.
+			},
+			checkResponse: func(t *testing.T, recorder *httptest.ResponseRecorder) {
+				require.Equal(t, http.StatusInternalServerError, recorder.Code) // 404 ERROR http Response반환
+			},
+		},
+		// TODO: testCase 추가
+	}
+
+	// Stubs 케이스 실행
+	for i := range testCases {
+
+		tc := testCases[i]
+		fmt.Println("Total Case: ", len(testCases), "\nCase : ", tc.name, "")
+		cc := tc.accountID
+		t.Run(tc.name, func(t *testing.T) {
+			ctrl := gomock.NewController(t)
+			defer ctrl.Finish()
+			store := mockdb.NewMockStore(ctrl)
+			tc.buildStubs(store)
+
+			// start test server and send request
+			server := NewServer(store)
+
+			// request 생성
+			recorder := httptest.NewRecorder()
+			url := fmt.Sprintf("/accounts/%d", cc)
+			request, err := http.NewRequest(http.MethodGet, url, nil)
+			require.NoError(t, err)
+
+			// send API request & response in recorder
+			server.router.ServeHTTP(recorder, request)
+			tc.checkResponse(t, recorder)
+		})
+	}
+}
 ```
 
 
