@@ -1,5 +1,6 @@
 * 브랜치 관리
     * 브랜치 생성  git branch [신규브랜치명] 
+    * 독립 브랜치 생성 및 접속 git checkout --orphan [신규브랜치명]
     * 브랜치 제거  git branch -d/D [기존브랜치명] 
     * 브랜치 이동  git checkout [기존브랜치명] 
     * 리모트 브랜치 제거  git push origin --delete [브랜치명] 
