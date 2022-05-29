@@ -1,10 +1,10 @@
 * 브랜치 관리
-    * 브랜치 생성 git branch [신규브랜치명] 
-    * 브랜치 제거 git branch -d/D [기존브랜치명] 
-    * 브랜치 이동 git checkout [기존브랜치명] 
-    * 리모트 브랜치 제거 git push origin --delete [브랜치명] 
-    * 리모트 브랜치 정보 업데이트 git remote update 
-    * 리모트 브랜치 내 코드 동기화 브랜치 생성 브랜치 이동 git pull [저장소 심볼명]  [리모트 브랜치명] 
-* 리모트에 올리기 git add . git commit -m [“메세지”] git push [저장소 심볼명] [브랜치] 
+    * 브랜치 생성  git branch [신규브랜치명] 
+    * 브랜치 제거  git branch -d/D [기존브랜치명] 
+    * 브랜치 이동  git checkout [기존브랜치명] 
+    * 리모트 브랜치 제거  git push origin --delete [브랜치명] 
+    * 리모트 브랜치 정보 업데이트  git remote update 
+    * 리모트 브랜치 내 코드 동기화 브랜치 생성 브랜치 이동 gi t pull [저장소 심볼명]  [리모트 브랜치명] 
+* 리모트에 올리기  git add . ->  git commit -m [“메세지”] ->  git push [저장소 심볼명] [브랜치] 
 * 리모트 브랜치 삭제
 	git push 저장소 심볼명 --delete [리모트 브랜치명]
