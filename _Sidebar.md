@@ -1,1 +1,1 @@
-This project is made by ghkdqhrbals
+This project provide basic banking service setup with Go
