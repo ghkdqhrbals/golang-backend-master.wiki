@@ -1,11 +1,14 @@
 has symmetric key, symmetric block cypher
 1. Key generation
 2. Round
+
 ** Key generation
 if we want to 'HWANGBO!HWANGBO!' 16 words into cypher text
 
 H -> 48(Hexadecimal) -> 8 bit
+
 'HWANGBO!HWANGBO!' -> 8 bit * 16 = 128 bit
+
 1. Change words into hexadecimal
 
 | 48 | 57 | 41 | 4e | 47 | 42 | 4f | 21 | 48 | 57 | 41 | 4e | 47 | 42 | 4f | 21 |
@@ -13,9 +16,13 @@ H -> 48(Hexadecimal) -> 8 bit
      1st column          2nd column          3rd column          4th column
 
 Key state
+
 'HWAN' : 1st column of key state
+
 'GBO!' : 2nd column of key state
+
 'HWAN' : 3rd column of key state
+
 'GBO!' : 4th column of key state
 
 
