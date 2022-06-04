@@ -11,9 +11,13 @@ H -> 48(Hexadecimal) -> 8 bit
 
 1. Change words into hexadecimal
 
+__Result__
+
 | 48 | 57 | 41 | 4e | 47 | 42 | 4f | 21 | 48 | 57 | 41 | 4e | 47 | 42 | 4f | 21 |
 -------------------- ------------------- ------------------- -------------------
      1st column          2nd column          3rd column          4th column
+
+2. hexadecimal to key state
 
 Key state
 
@@ -25,20 +29,101 @@ Key state
 
 'GBO!' : 4th column of key state
 
+__Result__
 
    key state    
-| 48 47 48 47 |\n
-| 57 72 57 72 | \n
-| 41 4f 41 4f | \n
-| 4e 21 4e 21 |\n
 
-*** Last column to rotate
+| 48 47 48 47 |
+
+| 57 72 57 72 |
+
+| 41 4f 41 4f |
+
+| 4e 21 4e 21 |
+
+3. rotate last column and alter value with S-Box
+__S-Box__
+<img width="595" alt="스크린샷 2022-06-04 오후 4 44 42" src="https://user-images.githubusercontent.com/29156882/171989949-7c0b7301-040c-469f-a4cb-5c5c0e00a2a9.png">
+
+ 3.1         3.2         3.3(sub btye column)
+
+| 47 |  =>  | 72 |  =>  | 40 |
+
+| 72 |  =>  | 4f |  =>  | 84 |
+
+| 4f |  =>  | 21 |  =>  | fd |
+
+| 21 |  =>  | 47 |  =>  | a0 |
+
+__Result__
+
+| 40 |
+
+| 84 |
+
+| fd |
+
+| a0 |
+
+
+4. [1st column key state] XOR [last sub byte column] XOR [1st column RCON] = [1st column KEY]
+
+__RCON__
+<img width="412" alt="스크린샷 2022-06-04 오후 4 59 04" src="https://user-images.githubusercontent.com/29156882/171990462-02805c84-7e71-444a-b461-0a6f85fd1bf0.png">
+
+| 48 |        | 40 |        | 01 |
+
+| 57 |        | 84 |        | 00 |
+        XOR           XOR
+| 41 |        | fd |        | 00 |
+
+| 4e |        | a0 |        | 00 |
+
+__Result__
+
+| 79 |
+
+| d3 |
+
+| bc |
+
+| ee |
+
+5. [1st column KEY] XOR [2nd column key state] = [2nd column KEY]
+
+Thus, result 4 * 4 metrix => KEY 1
+
+KEY 1->key state and loop back to __3__ until 10 times
+
+6. FINALLY
+
+We now have CYPHER KEY 1~10
+
+7. Initial Round
+
+[Pain Text(128 bit)] XOR [CYPHER KEY 1] = initial STATE
+
+8. Main Round
+
+8.1 initial STATE -> Sub-byte
+
+8.2 Sub-byte -> Shift rows 
+
+8.3 Shift rows -> Mix column
+
+8.4 Mix column -> XOR with CYPHER KEY 1
+
+8.5 Loop to 8.1 until 10 times
+
+9. Last Round
+
+After loop main round 10 times XOR caculation with CYPHER KEY, we now get __CYPHER TEXT__!!!
 
 
 
 
 *** Overall procedure
-Pain Text(128 bit) --- Key(128/192/256 bit)
+Pain Text(128 bit) --- CYPHER KEY 1~10(128/192/256 bit)
          |                     |
          |                     |
 AEC Encryption ----------------
