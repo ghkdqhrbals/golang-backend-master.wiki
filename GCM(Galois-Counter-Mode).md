@@ -35,4 +35,6 @@ Do it until PTn
 <img width="604" alt="스크린샷 2022-06-04 오후 5 50 19" src="https://user-images.githubusercontent.com/29156882/171992014-775e7b7b-2866-46bf-9cc1-b89622764c23.png">
 
 # Galois Counter Mode
+produce Tag(MAC) and CT
+
 <img width="827" alt="스크린샷 2022-06-04 오후 5 57 03" src="https://user-images.githubusercontent.com/29156882/171992314-dfc97965-3891-4e08-94b7-66d5cbc9ddf5.png">
