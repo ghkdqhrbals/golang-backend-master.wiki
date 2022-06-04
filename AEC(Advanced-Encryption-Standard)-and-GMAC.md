@@ -7,6 +7,7 @@ if we want to 'HWANGBO!HWANGBO!' 16 words into cypher text
 H -> 48(Hexadecimal) -> 8 bit
 'HWANGBO!HWANGBO!' -> 8 bit * 16 = 128 bit
 1. Change words into hexadecimal
+
 | 48 | 57 | 41 | 4e | 47 | 42 | 4f | 21 | 48 | 57 | 41 | 4e | 47 | 42 | 4f | 21 |
 -------------------- ------------------- ------------------- -------------------
      1st column          2nd column          3rd column          4th column
