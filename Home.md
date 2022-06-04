@@ -4,5 +4,5 @@ __Golang Backend Project__
 * [Using Gomock](https://github.com/ghkdqhrbals/simplebank/wiki/ghkdqhrbals:mockdb)
 * [Using Viper](https://github.com/ghkdqhrbals/simplebank/wiki/ghkdqhrbals:viper)
 * [AEC](https://github.com/ghkdqhrbals/simplebank/wiki/AES(Advanced-Encryption-Standard))
-* [GCM](https://github.com/ghkdqhrbals/simplebank/wiki/GCM(Galois-Counter-Mode))
+* [GCM and basic encryption method](https://github.com/ghkdqhrbals/simplebank/wiki/GCM(Galois-Counter-Mode))
 * [docker]
