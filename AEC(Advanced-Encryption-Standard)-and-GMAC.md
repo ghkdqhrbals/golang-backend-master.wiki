@@ -2,7 +2,10 @@ has symmetric key, symmetric block cypher
 1. Key generation
 2. Round
 
-***Key generation
+Key generation
+
+***
+
 if we want to 'HWANGBO!HWANGBO!' 16 words into cypher text
 
 H -> 48(Hexadecimal) -> 8 bit
