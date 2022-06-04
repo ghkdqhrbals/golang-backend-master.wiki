@@ -129,17 +129,4 @@ After loop main round 10 times XOR caculation with CYPHER KEY, we now get __CYPH
 
 Overall procedure
 
-Pain Text(128 bit) --- CYPHER KEY 1~10(128/192/256 bit)
-
-         |                     |
-
-         |                     |
-
-AEC Encryption ----------------
-
-         |
-
-         |
-
-Cypher Text(128 bit)
-
+Pain Text(128 bit) [ENCRYPTION] CYPHER KEY 1~10(128/192/256 bit) => Cypher Text(128 bit)
