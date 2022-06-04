@@ -12,3 +12,9 @@ With Ephemeral Key(short live key), A and B can safely send message. So __attack
 
 from TECHSCHOOL(https://www.youtube.com/watch?v=-f4Gbk-U758)
 
+[TECHSCHOOL](https://www.youtube.com/watch?v=-f4Gbk-U758)
+
+
+<img width="918" alt="스크린샷 2022-06-04 오후 6 29 15" src="https://user-images.githubusercontent.com/29156882/171993470-44d8a6be-04b1-4f35-80b8-220390552b64.png">
+
+
