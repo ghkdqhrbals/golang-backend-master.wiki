@@ -10,7 +10,7 @@ H -> 48(Hexadecimal) -> 8 bit
 
 'HWANGBO!HWANGBO!' -> 8 bit * 16 = 128 bit
 
-1. Change words into hexadecimal
+1. **Change words into hexadecimal**
 
 __Result__
 
@@ -18,7 +18,7 @@ __Result__
 -------------------- ------------------- ------------------- -------------------
      1st column          2nd column          3rd column          4th column
 
-2. hexadecimal to key state
+2. **hexadecimal to key state**
 
 Key state
 
@@ -42,7 +42,7 @@ __Result__
 
 | 4e 21 4e 21 |
 
-3. rotate last column and alter value with S-Box
+3. **rotate last column and alter value with S-Box**
 __S-Box__
 <img width="595" alt="스크린샷 2022-06-04 오후 4 44 42" src="https://user-images.githubusercontent.com/29156882/171989949-7c0b7301-040c-469f-a4cb-5c5c0e00a2a9.png">
 
@@ -67,7 +67,7 @@ sub byte column
 | a0 |
 
 
-4. [1st column key state] XOR [last sub byte column] XOR [1st column RCON] = [1st column KEY]
+4. **[1st column key state] XOR [last sub byte column] XOR [1st column RCON] = [1st column KEY]**
 
 __RCON__
 <img width="412" alt="스크린샷 2022-06-04 오후 4 59 04" src="https://user-images.githubusercontent.com/29156882/171990462-02805c84-7e71-444a-b461-0a6f85fd1bf0.png">
@@ -90,13 +90,13 @@ __Result__
 
 | ee |
 
-5. [1st column KEY] XOR [2nd column key state] = [2nd column KEY]
+5. **[1st column KEY] XOR [2nd column key state] = [2nd column KEY]**
 
 Thus, result 4 * 4 metrix => KEY 1
 
 KEY 1->key state and loop back to __3__ until 10 times
 
-6. FINALLY
+6. **FINALLY!**
 
 We now have CYPHER KEY 1~10
 
@@ -104,11 +104,11 @@ We now have CYPHER KEY 1~10
 **Rounds**
 ***
 
-7. Initial Round
+7. **Initial Round**
 
 [Pain Text(128 bit)] XOR [CYPHER KEY 1] = initial STATE
 
-8. Main Round
+8. **Main Round**
 
 8.1 initial STATE -> Sub-byte
 
@@ -120,14 +120,15 @@ We now have CYPHER KEY 1~10
 
 8.5 Loop to 8.1 until 10 times
 
-9. Last Round
+9. **Last Round**
 
 After loop main round 10 times XOR caculation with CYPHER KEY, we now get __CYPHER TEXT__!!!
 
 
 
 
-*** Overall procedure
+Overall procedure
+
 Pain Text(128 bit) --- CYPHER KEY 1~10(128/192/256 bit)
          |                     |
          |                     |
@@ -136,4 +137,3 @@ AEC Encryption ----------------
          |
 Cypher Text(128 bit)
 
-*** Detail
