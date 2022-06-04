@@ -1,3 +1,34 @@
 # Galois Counter Mode
 
 Using [AES](https://github.com/ghkdqhrbals/simplebank/wiki/AES(Advanced-Encryption-Standard)), we can handle only 128 bit of pain text.
+
+notation
+
+Pain Text -> PT
+
+Cypher Text -> CT
+
+Cypher Key -> CK
+
+## ECB(Electronic Code Block)
+
+PT1 PT2 ... PTn with same CK
+
+## CBC(Cipher Block Chaining)
+
+add IV(Initialization Vector) and loop
+
+1. [PT1] XOR IV
+2. (1) encrypt with CK
+3. [PT2] XOR (2)
+4. (3) encrypt with CK
+
+Do it until PTn
+
+## CFB(Cipher FeedBack)
+<img width="627" alt="스크린샷 2022-06-04 오후 5 50 07" src="https://user-images.githubusercontent.com/29156882/171992004-aa175370-acb7-4be3-b906-ba3a19a434e2.png">
+## OFB(Output FeedBack)
+<img width="608" alt="스크린샷 2022-06-04 오후 5 50 12" src="https://user-images.githubusercontent.com/29156882/171992011-90d450bd-5097-46c3-8856-d0d457a6fb8e.png">
+## CTR(CounTeR)
+<img width="604" alt="스크린샷 2022-06-04 오후 5 50 19" src="https://user-images.githubusercontent.com/29156882/171992014-775e7b7b-2866-46bf-9cc1-b89622764c23.png">
+
