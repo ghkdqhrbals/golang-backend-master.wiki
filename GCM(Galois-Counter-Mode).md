@@ -38,3 +38,10 @@ Do it until PTn
 produce Tag(MAC) and CT
 
 <img width="827" alt="스크린샷 2022-06-04 오후 5 57 03" src="https://user-images.githubusercontent.com/29156882/171992314-dfc97965-3891-4e08-94b7-66d5cbc9ddf5.png">
+
+with AEAD(Authentication Encryption with __Associated Data__)
+
+GCM plus steps in intitial GMAC XOR with associated Data(Protoco version, Port, Seq, Address, etc)
+
+<img width="703" alt="스크린샷 2022-06-04 오후 6 04 18" src="https://user-images.githubusercontent.com/29156882/171992488-b1bcd334-5331-4ef5-99fa-518b52e6b22e.png">
+
