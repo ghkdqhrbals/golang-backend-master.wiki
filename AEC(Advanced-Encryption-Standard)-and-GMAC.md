@@ -27,10 +27,10 @@ Key state
 
 
    key state    
-| 48 47 48 47 | 
-| 57 72 57 72 | 
-| 41 4f 41 4f | 
-| 4e 21 4e 21 |
+| 48 47 48 47 |\n
+| 57 72 57 72 | \n
+| 41 4f 41 4f | \n
+| 4e 21 4e 21 |\n
 
 *** Last column to rotate
 
