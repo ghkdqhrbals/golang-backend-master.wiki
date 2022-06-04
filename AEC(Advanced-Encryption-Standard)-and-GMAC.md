@@ -3,7 +3,7 @@ has symmetric key, symmetric block cypher
 2. Round
 
 **Key generation**
-
+***
 if we want to 'HWANGBO!HWANGBO!' 16 words into cypher text
 
 H -> 48(Hexadecimal) -> 8 bit
@@ -101,7 +101,8 @@ KEY 1->key state and loop back to __3__ until 10 times
 We now have CYPHER KEY 1~10
 
 
-**Rounds
+**Rounds**
+***
 
 7. Initial Round
 
