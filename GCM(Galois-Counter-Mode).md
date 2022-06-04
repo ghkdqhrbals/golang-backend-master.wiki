@@ -1,4 +1,4 @@
-# Galois Counter Mode
+# Basics
 
 Using [AES](https://github.com/ghkdqhrbals/simplebank/wiki/AES(Advanced-Encryption-Standard)), we can handle only 128 bit of pain text.
 
@@ -34,3 +34,4 @@ Do it until PTn
 ## CTR(CounTeR)
 <img width="604" alt="스크린샷 2022-06-04 오후 5 50 19" src="https://user-images.githubusercontent.com/29156882/171992014-775e7b7b-2866-46bf-9cc1-b89622764c23.png">
 
+# Galois Counter Mode
