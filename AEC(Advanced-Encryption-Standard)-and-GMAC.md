@@ -45,8 +45,6 @@ __Result__
 __S-Box__
 <img width="595" alt="스크린샷 2022-06-04 오후 4 44 42" src="https://user-images.githubusercontent.com/29156882/171989949-7c0b7301-040c-469f-a4cb-5c5c0e00a2a9.png">
 
- 3.1         3.2         3.3(sub btye column)
-
 | 47 |  =>  | 72 |  =>  | 40 |
 
 | 72 |  =>  | 4f |  =>  | 84 |
@@ -56,6 +54,8 @@ __S-Box__
 | 21 |  =>  | 47 |  =>  | a0 |
 
 __Result__
+
+sub byte column
 
 | 40 |
 
