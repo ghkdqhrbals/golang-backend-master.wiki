@@ -7,6 +7,7 @@
 * [Blowfish-Encryption](https://github.com/ghkdqhrbals/simplebank/wiki/ghkdqhrbals:bcrypt)
 * [Digital Signature](https://github.com/ghkdqhrbals/simplebank/wiki/ghkdqhrbals:Digital-Signature)
 * [RSA](https://github.com/ghkdqhrbals/simplebank/wiki/ghkdqhrbals:RSA)
+* [ECC](https://github.com/ghkdqhrbals/simplebank/wiki/ghkdqhrbals:ECC encryption)
 ## Utils
 * [Using Git](https://github.com/ghkdqhrbals/simplebank/wiki/ghkdqhrbals:github_usage)
 * [Using Gin](https://github.com/ghkdqhrbals/simplebank/wiki/ghkdqhrbals:gin)
