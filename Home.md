@@ -5,6 +5,7 @@
 * [GCM and basic encryption method](https://github.com/ghkdqhrbals/simplebank/wiki/ghkdqhrbals:GCM(Galois-Counter-Mode)-With-GMAC)
 * [SSL/TLS](https://github.com/ghkdqhrbals/simplebank/wiki/SSL-TLS)
 * [Blowfish-Encryption](https://github.com/ghkdqhrbals/simplebank/wiki/ghkdqhrbals:bcrypt)
+* [Digital Signature](https://github.com/ghkdqhrbals/simplebank/wiki/ghkdqhrbals:Digital-Signature)
 
 ## Utils
 * [Using Git](https://github.com/ghkdqhrbals/simplebank/wiki/ghkdqhrbals:github_usage)
