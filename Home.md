@@ -6,7 +6,7 @@
 * [SSL/TLS](https://github.com/ghkdqhrbals/simplebank/wiki/ghkdqhrbals:SSL-TLS)
 * [Blowfish-Encryption](https://github.com/ghkdqhrbals/simplebank/wiki/ghkdqhrbals:bcrypt)
 * [Digital Signature](https://github.com/ghkdqhrbals/simplebank/wiki/ghkdqhrbals:Digital-Signature)
-
+* [RSA](https://github.com/ghkdqhrbals/simplebank/wiki/ghkdqhrbals:RSA)
 ## Utils
 * [Using Git](https://github.com/ghkdqhrbals/simplebank/wiki/ghkdqhrbals:github_usage)
 * [Using Gin](https://github.com/ghkdqhrbals/simplebank/wiki/ghkdqhrbals:gin)
