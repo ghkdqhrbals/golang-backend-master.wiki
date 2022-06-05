@@ -44,10 +44,9 @@ Man in the Middle can not replace A's pub_key with their pub_key.
 
 
 
-
-
-
 from [TECHSCHOOL](https://www.youtube.com/watch?v=-f4Gbk-U758)
+
+<img width="946" alt="스크린샷 2022-06-05 오후 6 15 46" src="https://user-images.githubusercontent.com/29156882/172043821-306f3847-845b-4140-9dfb-1db00ffe41a8.png">
 
 <img width="835" alt="스크린샷 2022-06-04 오후 6 23 20" src="https://user-images.githubusercontent.com/29156882/171993269-f07264d6-9530-4d77-a114-1d16de7ddac4.png">
 
