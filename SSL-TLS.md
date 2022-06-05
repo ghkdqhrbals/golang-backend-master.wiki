@@ -17,8 +17,6 @@ M'(encrypted message)
 
 CSR(Certificate Signing Request) : A's pub_key + identity + sign(A's priv_key,(A's pub_key, identity))
 
-
-
 2. Certificate Authority -> A
 
 check A's sign and sign with Certificate Authority's priv_key
@@ -35,7 +33,13 @@ verify A's Certificate with Certificate Authority's pub_key
 
 Man in the Middle can not replace A's pub_key with their pub_key.
 
+# Chain Of Trust
+
 [Chain Of Trust with Certificate Authority] root -> intermediate -> leaf
+
+<img width="460" alt="스크린샷 2022-06-05 오후 3 16 33" src="https://user-images.githubusercontent.com/29156882/172038001-91ad5a3b-3b0c-4b03-9d86-66ba4f091f83.png">
+
+
 
 <img width="835" alt="스크린샷 2022-06-04 오후 6 23 20" src="https://user-images.githubusercontent.com/29156882/171993269-f07264d6-9530-4d77-a114-1d16de7ddac4.png">
 
