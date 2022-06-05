@@ -9,14 +9,33 @@
 8. __priv_key__ = d = 2011
 
 
-# Encryption
+# Encryption1
 1. Pain Text = 'HI'
 2. Convert letters to numbers : H  = 8 and I = 9 (using padding between 2 RSA padding scheme)
 3. Encrypted Data c(m) = 89^e (mod n)      =   89^3 (mod 3127)     = 1394
 4. Decrypted Data m(c) = c^d (mod n)       =   c^2011 (mod 3127)   = 89
 
+# Encryption2(RSAES-OAEP) Optimal Asymmetric Encryption Padding
+
+MGF : [mask generating function](https://en.wikipedia.org/wiki/Mask_generation_function)
+
+Input words(variable length) -> Output string(desired length)
+
+ex) MGF1
+
+
+
+<img width="615"
+![OAEP_encoding_schema svg](https://user-images.githubusercontent.com/29156882/172066157-2665d4b9-9087-424c-9177-1b7cc58fe5ce.png)
+ alt="스크린샷 2022-06-05 오후 4 29 41" src="https://user-images.githubusercontent.com/29156882/172040377-dc98b9a1-29ca-4db3-8e90-1cdd678f5c1f.png">
+
+1. Hash the label L using the chosen hash function: {\displaystyle \mathrm {lHash} =\mathrm {Hash} (L)}{\displaystyle \mathrm {lHash} =\mathrm {Hash} (L)}
+2. Generate a padding string PS consisting of {\displaystyle k-\mathrm {mLen} -2\cdot \mathrm {hLen} -2}{\displaystyle k-\mathrm {mLen} -2\cdot \mathrm {hLen} -2} bytes with the value 0x00.
+
+# Encryption3(RSAES-PKCS1_version~)
+
 # Notice!
 1. The padded message(in this case, 89) cannot be longer than the modulus(3127), which implies a strict maximum length on the raw message.
 2. 2 padding scheme : [RSAES-OAEP](https://en.wikipedia.org/wiki/Optimal_asymmetric_encryption_padding), [RSAES-PKCS1-v1_5]
 
-<img width="615" alt="스크린샷 2022-06-05 오후 4 29 41" src="https://user-images.githubusercontent.com/29156882/172040377-dc98b9a1-29ca-4db3-8e90-1cdd678f5c1f.png">
+
