@@ -1,3 +1,5 @@
+For safely store User's Pssword into Database
+
 
 ## Blowfish encryption algorithm
 [Bcrypt](https://www.usenix.org/legacy/event/usenix99/provos/provos.pdf)
