@@ -52,5 +52,6 @@ from [TECHSCHOOL](https://www.youtube.com/watch?v=-f4Gbk-U758)
 
 <img width="916" alt="스크린샷 2022-06-05 오후 6 23 27" src="https://user-images.githubusercontent.com/29156882/172044058-3cf4b760-c2a4-4cbe-a7ac-bcf55ae2658b.png">
 
+<img width="1018" alt="스크린샷 2022-06-05 오후 6 27 04" src="https://user-images.githubusercontent.com/29156882/172044176-a68941c2-47c2-4025-bae1-33cb92128e90.png">
 
 
