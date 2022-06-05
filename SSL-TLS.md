@@ -8,6 +8,35 @@ However, when A,B encrypt their message with asymmetric encryption algorithm(ECD
 
 With Ephemeral Key(short live key), A and B can safely send message. So __attacker can not collect messages that encrypted with same private key__
 
+# Overall Procedure
+A,B(user)
+M(message)
+M'(encrypted message)
+
+1. A -> Certificate Authority 
+
+CSR(Certificate Signing Request) : A's pub_key + identity + sign(A's priv_key,(A's pub_key, identity))
+
+
+
+2. Certificate Authority -> A
+
+check A's sign and sign with Certificate Authority's priv_key
+
+A's Certificate : CSR + sign(Certificate Authority's priv_key, content1)
+
+3. A -> B
+
+with A's Certificate
+
+4. B
+
+verify A's Certificate with Certificate Authority's pub_key
+
+Man in the Middle can not replace A's pub_key with their pub_key.
+
+[Chain Of Trust with Certificate Authority] root -> intermediate -> leaf
+
 <img width="835" alt="스크린샷 2022-06-04 오후 6 23 20" src="https://user-images.githubusercontent.com/29156882/171993269-f07264d6-9530-4d77-a114-1d16de7ddac4.png">
 
 from [TECHSCHOOL](https://www.youtube.com/watch?v=-f4Gbk-U758)
