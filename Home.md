@@ -2,7 +2,7 @@
 
 ## Studies
 * [AEC](https://github.com/ghkdqhrbals/simplebank/wiki/AES(Advanced-Encryption-Standard))
-* [GCM and basic encryption method](https://github.com/ghkdqhrbals/simplebank/wiki/GCM(Galois-Counter-Mode))
+* [GCM and basic encryption method](https://github.com/ghkdqhrbals/simplebank/wiki/ghkdqhrbals:GCM(Galois-Counter-Mode)-With-GMAC)
 * [SSL/TLS](https://github.com/ghkdqhrbals/simplebank/wiki/SSL-TLS)
 * [Blowfish-Encryption](https://github.com/ghkdqhrbals/simplebank/wiki/ghkdqhrbals:bcrypt)
 
