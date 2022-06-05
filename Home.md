@@ -4,7 +4,7 @@
 * [AEC](https://github.com/ghkdqhrbals/simplebank/wiki/AES(Advanced-Encryption-Standard))
 * [GCM and basic encryption method](https://github.com/ghkdqhrbals/simplebank/wiki/GCM(Galois-Counter-Mode))
 * [SSL/TLS](https://github.com/ghkdqhrbals/simplebank/wiki/SSL-TLS)
-
+* [Blowfish-Encryption](https://github.com/ghkdqhrbals/simplebank/wiki/ghkdqhrbals:bcrypt)
 
 ## Utils
 * [Using Git](https://github.com/ghkdqhrbals/simplebank/wiki/ghkdqhrbals:github_usage)
