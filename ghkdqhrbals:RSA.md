@@ -9,13 +9,12 @@
 8. __priv_key__ = d = 2011
 
 
-# Encryption1
-1. Pain Text = 'HI'
-2. Convert letters to numbers : H  = 8 and I = 9 (using padding between 2 RSA padding scheme)
-3. Encrypted Data c(m) = 89^e (mod n)      =   89^3 (mod 3127)     = 1394
-4. Decrypted Data m(c) = c^d (mod n)       =   c^2011 (mod 3127)   = 89
+However adaptive chosen-ciphertext attack occured.
 
-# Encryption2(RSAES-OAEP) Optimal Asymmetric Encryption Padding
+Adaptive here means we choose the following ciphertext based on information derived from the previous one
+
+
+# Padding Scheme2(Optimal Asymmetric Encryption Padding)
 
 MGF : [mask generating function](https://en.wikipedia.org/wiki/Mask_generation_function)
 
@@ -23,7 +22,15 @@ Input words(variable length) -> Output string(desired length)
 
 ex) MGF1
 
+1. Hash the label L using the chosen hash function Hash(L)
 
+L is an optional label to be associated with the message (the label is the empty string by default)
+
+2. Generate a padding string PS. length : k-mLen -2*hLen -2, value : 0x00
+
+3. Concatenate! DB = Hash(L) || PS || 0x01 || M
+
+M is the message to be padded.
 
 <img width="615"
 ![OAEP_encoding_schema svg](https://user-images.githubusercontent.com/29156882/172066157-2665d4b9-9087-424c-9177-1b7cc58fe5ce.png)
@@ -32,7 +39,18 @@ ex) MGF1
 1. Hash the label L using the chosen hash function: {\displaystyle \mathrm {lHash} =\mathrm {Hash} (L)}{\displaystyle \mathrm {lHash} =\mathrm {Hash} (L)}
 2. Generate a padding string PS consisting of {\displaystyle k-\mathrm {mLen} -2\cdot \mathrm {hLen} -2}{\displaystyle k-\mathrm {mLen} -2\cdot \mathrm {hLen} -2} bytes with the value 0x00.
 
-# Encryption3(RSAES-PKCS1_version~)
+
+
+
+
+
+# Padding Scheme3(RSAES-PKCS1.5)
+
+# Encoding
+1. Pain Text = 'HI'
+2. Convert letters to numbers : H  = 8 and I = 9
+3. Encrypted Data c(m) = m^e (mod n)       =   89^3 (mod 3127)     = 1394
+4. Decrypted Data m(c) = c^d (mod n)       =   c^2011 (mod 3127)   = 89
 
 # Notice!
 1. The padded message(in this case, 89) cannot be longer than the modulus(3127), which implies a strict maximum length on the raw message.
