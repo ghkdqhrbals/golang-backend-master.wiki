@@ -48,8 +48,9 @@ from [TECHSCHOOL](https://www.youtube.com/watch?v=-f4Gbk-U758)
 
 <img width="946" alt="스크린샷 2022-06-05 오후 6 15 46" src="https://user-images.githubusercontent.com/29156882/172043821-306f3847-845b-4140-9dfb-1db00ffe41a8.png">
 
-<img width="835" alt="스크린샷 2022-06-04 오후 6 23 20" src="https://user-images.githubusercontent.com/29156882/171993269-f07264d6-9530-4d77-a114-1d16de7ddac4.png">
+<img width="949" alt="스크린샷 2022-06-05 오후 6 23 04" src="https://user-images.githubusercontent.com/29156882/172044053-fd03aa8a-d3cf-4021-b455-2f9c767bc879.png">
 
-<img width="918" alt="스크린샷 2022-06-04 오후 6 29 15" src="https://user-images.githubusercontent.com/29156882/171993470-44d8a6be-04b1-4f35-80b8-220390552b64.png">
+<img width="916" alt="스크린샷 2022-06-05 오후 6 23 27" src="https://user-images.githubusercontent.com/29156882/172044058-3cf4b760-c2a4-4cbe-a7ac-bcf55ae2658b.png">
+
 
 
