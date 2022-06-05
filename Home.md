@@ -1,7 +1,12 @@
-__Golang Backend Project__
+# Golang Backend Project
+
+## Studies
 * [AEC](https://github.com/ghkdqhrbals/simplebank/wiki/AES(Advanced-Encryption-Standard))
 * [GCM and basic encryption method](https://github.com/ghkdqhrbals/simplebank/wiki/GCM(Galois-Counter-Mode))
 * [SSL/TLS](https://github.com/ghkdqhrbals/simplebank/wiki/SSL-TLS)
+
+
+## Utils
 * [Using Git](https://github.com/ghkdqhrbals/simplebank/wiki/ghkdqhrbals:github_usage)
 * [Using Gin](https://github.com/ghkdqhrbals/simplebank/wiki/ghkdqhrbals:gin)
 * [Using Gomock](https://github.com/ghkdqhrbals/simplebank/wiki/ghkdqhrbals:mockdb)
