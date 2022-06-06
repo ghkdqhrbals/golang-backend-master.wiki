@@ -8,26 +8,21 @@ However, when A,B encrypt their message with asymmetric encryption algorithm(ECD
 
 With Ephemeral Key(short live key), A and B can safely send message. So __attacker can not collect messages that encrypted with same private key__
 
-# Overall Procedure
-A,B(user)
-M(message)
-M'(encrypted message)
-
 __Where is TLS?__
 
-<img width="624" alt="스크린샷 2022-06-06 오후 4 16 39" src="https://user-images.githubusercontent.com/29156882/172114080-11040953-31bc-4485-bf4b-ef11580b3f89.png">
+<img width="624" alt="스크린샷 2022-06-06 오후 4 16 39" src="https://user-images.githubusercontent.com/29156882/172114080-11040953-31bc-4485-bf4b-ef11580b3f89.png">
 
 __TLS Initial Handshake__
 
          Client                                               Server
 
-         ClientHello
+         __[ClientHello]__:"TLS versions, random number, cipher suites, ALPNs(http/2), session ID(x)"
         (empty SessionTicket extension)-------->
-                                                         ServerHello
+                                                         __[ServerHello]__:"TLS version, random number, cipher suite, compression method, session ID(x)"
                                      (empty SessionTicket extension)
-                                                        Certificate*
-                                                  ServerKeyExchange*
-                                                 CertificateRequest*
+                                                        __[Certificate]__*
+                                                  __[ServerKeyExchange]__*
+                                                 __[CertificateRequest]__*
                                       <--------      ServerHelloDone
          Certificate*
          ClientKeyExchange
@@ -38,6 +33,20 @@ __TLS Initial Handshake__
                                                   [ChangeCipherSpec]
                                       <--------             Finished
          Application Data             <------->     Application Data
+
+
+
+
+
+
+
+
+# Overall Procedure
+A,B(user)
+M(message)
+M'(encrypted message)
+
+
 
 <img width="639" alt="스크린샷 2022-06-06 오후 4 18 53" src="https://user-images.githubusercontent.com/29156882/172114584-64a3d33e-59b7-421a-9d26-0796ea68cc60.png">
 
