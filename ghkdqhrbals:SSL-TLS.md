@@ -19,6 +19,26 @@ __Where is TLS?__
 
 __TLS Initial Handshake__
 
+Client                                               Server
+
+         ClientHello
+        (empty SessionTicket extension)-------->
+                                                         ServerHello
+                                     (empty SessionTicket extension)
+                                                        Certificate*
+                                                  ServerKeyExchange*
+                                                 CertificateRequest*
+                                      <--------      ServerHelloDone
+         Certificate*
+         ClientKeyExchange
+         CertificateVerify*
+         [ChangeCipherSpec]
+         Finished                     -------->
+                                                    NewSessionTicket
+                                                  [ChangeCipherSpec]
+                                      <--------             Finished
+         Application Data             <------->     Application Data
+
 <img width="639" alt="스크린샷 2022-06-06 오후 4 18 53" src="https://user-images.githubusercontent.com/29156882/172114584-64a3d33e-59b7-421a-9d26-0796ea68cc60.png">
 
 
