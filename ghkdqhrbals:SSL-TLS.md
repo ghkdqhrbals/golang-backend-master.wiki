@@ -19,7 +19,7 @@ __Where is TLS?__
 
 __TLS Initial Handshake__
 
-Client                                               Server
+         Client                                               Server
 
          ClientHello
         (empty SessionTicket extension)-------->
