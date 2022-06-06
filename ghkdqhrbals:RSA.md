@@ -13,6 +13,11 @@ However adaptive chosen-ciphertext attack occured.
 
 Adaptive here means we choose the following ciphertext based on information derived from the previous one
 
+For example
+1. A send c = encrypt(m,B's pub_key:n,e) to B
+2. B get m = decrypt(c,B's priv_key:d)
+
+
 
 # Padding Scheme(RSA- OAEP) Optimal Asymmetric Encryption Padding
 
