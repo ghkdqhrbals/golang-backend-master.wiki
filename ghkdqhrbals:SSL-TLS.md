@@ -31,9 +31,9 @@ __Where is TLS?__
 
          Client                                               Server
 
-         [ClientHello]:"TLS versions, random number, cipher suites, ALPNs(http/2), session ID(x)"
+         [ClientHello]:"TLS versions, random number, cipher suites, ALPNs(http/2), session Ticket or ID(0 length)"
          (empty SessionTicket extension)-------->
-                                                         [ServerHello]:"TLS version, Server's random number, cipher suite, compression method, session ID(o)"
+                                                        [ServerHello]:"TLS version, Server's random number, cipher suite, compression method, session Ticket or ID(0 length)"
                                                         [Certificate]*:"RSA public key"
                                                   [ServerKeyExchange]*:"DHE Server's public key"
                                                  [CertificateRequest]* (if it is needed)
@@ -43,12 +43,16 @@ __Where is TLS?__
          [CertificateVerify]* (if it is needed)
          caculate pre_master_secret: combine(Client's private key, Server's public key), this is symmetric key = 1024/2048 bits
          generate master_secret: (TLS 1.2 use HMAC): PRF(pre_master_secret + "master secret" + ClientHello.random + ServerHello.random) 48 bytes
-         ChangeCipherSpec:(Tell server that just from now on, every msg will be encrypted)
+         ChangeCipherSpec:(Tell Server that just from now on, every msg will be encrypted)
          [Finished]:"master_secret, HASH([ClientHello] ~ [Finished]), string('finished')"
                                       -------->
-                                                    NewSessionTicket
-                                                  [ChangeCipherSpec]
-                                      <--------             Finished
+                                                  verify Client's [Finished], if hash and keys driven from master_secret are correct, NewSessionTicket starts
+                                                  [NewSessionTicket]:"HASH(Client's [Finished], Server's [Finished])"
+                                                      This
+                                                      message MUST NOT be sent if the server did not include a
+                                                      SessionTicket extension in the ServerHello
+                                                  [ChangeCipherSpec]:(Tell Client that just from now on, every msg will be encrypted)
+                                      <--------           [Finished]:"master_secret, HASH([ServerHello]~[Finished])"
          Application Data             <------->     Application Data
 
 
@@ -72,6 +76,12 @@ implementations of master_secret generation in [Golang](https://go.dev/src/crypt
 ## Resume TLS handshake
 
 As public key operation(e.g. RSA) takes such computational resource of server, TLS provides session ID for __shortcut__
+
+## TLS Record Protocol
+
+TLS record protocol is a separate sub-protocol which is used to actually __encrypt__ and __transmit__ upper level protocol data such as HTTP
+
+The master secret is “expanded” into more secrets using a PRF in the TLS record protocol
 
 
 
