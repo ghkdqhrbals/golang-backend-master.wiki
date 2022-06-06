@@ -71,9 +71,6 @@ implementations of master_secret generation in [Golang](https://go.dev/src/crypt
 
 
 
-Thus, HMAC(pre_master_secret, u0=label )
-
-
 # Overall Procedure
 A,B(user)
 M(message)
