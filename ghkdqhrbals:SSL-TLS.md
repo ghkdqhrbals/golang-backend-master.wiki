@@ -15,12 +15,7 @@ __Where is TLS?__
 ## Before TLS, Server create CSR
 
 [CSR]
-* Country Name : 이것은 두 자로 된 ISO 형식의 국가 코드입니다.
-* State or Province Name : 시 이름을 입력해야 하며 약어를 사용할 수 없습니다.
-* Locality Name : 이 필드는 대부분의 경우 생략이 가능하며 업체가 위치한 곳를 나타냅니다.
-* Organization : 사업자 등록증에 있는 회사명과 일치되는 영문 회사명을 입력하시면 됩니다.
-* Organization Unit : "리눅스 관리팀", "윈도우 관리팀" 등과 같이 업체의 부서를 입력할 수 있습니다.
-* Common Name : 인증받을 도메인 주소를 입력하시면 됩니다.
+* Country Name, State or Province Name, Locality Name, Organization, Organization Unit, Common Name
 
 ![스크린샷 2022-06-06 오후 11 22 58](https://user-images.githubusercontent.com/29156882/172180295-9be06b69-8497-4bbe-baf7-d0a7a69cbabd.png)
 
