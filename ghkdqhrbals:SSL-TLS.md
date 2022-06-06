@@ -34,7 +34,6 @@ __Where is TLS?__
          [ClientHello]:"TLS versions, random number, cipher suites, ALPNs(http/2), session ID(x)"
          (empty SessionTicket extension)-------->
                                                          [ServerHello]:"TLS version, Server's random number, cipher suite, compression method, session ID(o)"
-                                     (empty SessionTicket extension)
                                                         [Certificate]*:"RSA public key"
                                                   [ServerKeyExchange]*:"DHE Server's public key"
                                                  [CertificateRequest]* (if it is needed)
