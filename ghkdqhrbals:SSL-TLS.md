@@ -48,7 +48,7 @@ verify A's Certificate with Certificate Authority's pub_key
 
 Man in the Middle can not replace A's pub_key with their pub_key.
 
-# Chain Of Trust
+# Details
 
 [Chain Of Trust with Certificate Authority] root -> intermediate -> leaf
 
@@ -72,6 +72,17 @@ For __TLS_AES256_GCM_SHA384__,
 
 
 <img width="949" alt="스크린샷 2022-06-05 오후 6 23 04" src="https://user-images.githubusercontent.com/29156882/172044053-fd03aa8a-d3cf-4021-b455-2f9c767bc879.png">
+
+After Initial handshakes Client receive PSK(Pre-Shared Key) identity, i.e. token.
+
+In Server, they store like this
+
+Client's PSK ---- token1, token2, token3, token4, ...
+
+And later when Client want to handshake with Server again, send ([token1, token2, ...], client's DHE pub_key)
+
+Server inspect whether Client's tokens are expired(failed to provide forward secrecy). If failed, full-handshake start with Client.
+
 
 <img width="916" alt="스크린샷 2022-06-05 오후 6 23 27" src="https://user-images.githubusercontent.com/29156882/172044058-3cf4b760-c2a4-4cbe-a7ac-bcf55ae2658b.png">
 
