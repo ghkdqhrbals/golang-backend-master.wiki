@@ -19,7 +19,7 @@ __TLS Initial Handshake__
 
 __TLS Session Resumption__
 
-<img width="632" alt="스크린샷 2022-06-06 오후 4 20 05" src="https://user-images.githubusercontent.com/29156882/172114371-5291cd05-c152-415d-901f-43a316e16627.png">
+<img width="632" alt="스크린샷 2022-06-06 오후 4 20 05" src="https://user-images.githubusercontent.com/29156882/172114506-85909307-0632-4fb7-9355-5ce2065ac882.png">
 
 
 
