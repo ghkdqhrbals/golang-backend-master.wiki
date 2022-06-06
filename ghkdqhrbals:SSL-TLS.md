@@ -60,6 +60,10 @@ master_secret generation in [Golang](https://go.dev/src/crypto/tls/prf.go#L145)
 
 ![스크린샷 2022-06-07 오전 12 48 14](https://user-images.githubusercontent.com/29156882/172196795-22a965c5-4aca-4d16-a20e-fd4c55f1910b.png)
 
+![스크린샷 2022-06-07 오전 12 49 27](https://user-images.githubusercontent.com/29156882/172196986-35db0b99-5a60-41ed-93fe-fd1543325a70.png)
+
+![스크린샷 2022-06-07 오전 12 50 20](https://user-images.githubusercontent.com/29156882/172197142-2c0ef9b6-c789-43d9-adff-a4d8fe6431f8.png)
+
 
 # Overall Procedure
 A,B(user)
