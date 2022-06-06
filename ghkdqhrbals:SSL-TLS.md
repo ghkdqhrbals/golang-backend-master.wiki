@@ -65,8 +65,9 @@ from [TECHSCHOOL](https://www.youtube.com/watch?v=-f4Gbk-U758)
 
 For __TLS_AES256_GCM_SHA384__, 
 
-1. SHA384 algorithm hashing handshake data in 384 bits.
+1. SHA384 algorithm hashing handshake data+verification data in 384 bits.
 2. 384 into 3 blocks(128 bits), and with GCM encryption algorithms Server generate last GMAC(TAG) that also encrypt AEAD.
+3. Thus Server MAC = TAG from GCM
 
 
 
