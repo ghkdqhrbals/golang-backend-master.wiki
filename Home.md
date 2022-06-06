@@ -14,4 +14,5 @@
 * [Using Gomock](https://github.com/ghkdqhrbals/simplebank/wiki/ghkdqhrbals:mockdb)
 * [Using Viper](https://github.com/ghkdqhrbals/simplebank/wiki/ghkdqhrbals:viper)
 * [mockdb](https://github.com/ghkdqhrbals/simplebank/wiki/ghkdqhrbals:mockdb)
+* [PASETO](https://github.com/ghkdqhrbals/simplebank/wiki/ghkdqhrbals:paseto)
 * [docker]
