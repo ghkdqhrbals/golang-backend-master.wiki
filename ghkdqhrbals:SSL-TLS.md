@@ -77,11 +77,11 @@ After Initial handshakes Client receive PSK(Pre-Shared Key) identity, i.e. token
 
 In Server, they store like this
 
-Client's PSK ---- token1, token2, token3, token4, ...
+Client's PSK ---- ticket1, ticket2, ticket3, ticket4, ...
 
-And later when Client want to handshake with Server again, send ([token1, token2, ...], client's DHE pub_key)
+And later when Client want to handshake with Server again, send ([ticket1, ticket2, ...], client's DHE pub_key)
 
-Server inspect whether Client's tokens are expired(failed to provide forward secrecy). If failed, full-handshake start with Client.
+Server inspect whether Client's tickets are expired(failed to provide forward secrecy). If failed, full-handshake start with Client.
 
 
 <img width="916" alt="스크린샷 2022-06-05 오후 6 23 27" src="https://user-images.githubusercontent.com/29156882/172044058-3cf4b760-c2a4-4cbe-a7ac-bcf55ae2658b.png">
