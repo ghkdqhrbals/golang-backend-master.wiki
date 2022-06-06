@@ -13,6 +13,16 @@ A,B(user)
 M(message)
 M'(encrypted message)
 
+__TLS Initial Handshake__
+
+<img width="624" alt="스크린샷 2022-06-06 오후 4 16 39" src="https://user-images.githubusercontent.com/29156882/172114080-11040953-31bc-4485-bf4b-ef11580b3f89.png">
+
+__TLS Session Resumption__
+
+<img width="632" alt="스크린샷 2022-06-06 오후 4 20 05" src="https://user-images.githubusercontent.com/29156882/172114371-5291cd05-c152-415d-901f-43a316e16627.png">
+
+
+
 1. A -> Certificate Authority 
 
 CSR(Certificate Signing Request) : A's pub_key + identity + sign(A's priv_key,(A's pub_key, identity))
