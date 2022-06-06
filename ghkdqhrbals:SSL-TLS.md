@@ -33,16 +33,18 @@ __TLS Initial Handshake__
 
          [ClientHello]:"TLS versions, random number, cipher suites, ALPNs(http/2), session ID(x)"
          (empty SessionTicket extension)-------->
-                                                         [ServerHello]:"TLS version, random number, cipher suite, compression method, session ID(x)"
+                                                         [ServerHello]:"TLS version, Server's random number, cipher suite, compression method, session ID(x)"
                                      (empty SessionTicket extension)
-                                                        [Certificate]*
+                                                        [Certificate]*:"RSA public key"
                                                   [ServerKeyExchange]*:"DHE Server's public key"
-                                                 [CertificateRequest]*
-                                      <--------      ServerHelloDone
-         Certificate*
-         ClientKeyExchange
-         CertificateVerify*
-         [ChangeCipherSpec]
+                                                 [CertificateRequest]* (if it is needed)
+                                      <--------     [ServerHelloDone]*:"empty"
+         [Certificate]* (if it is needed)
+         [ClientKeyExchange]:"DHE Client's public key, Client's random number, "
+         [CertificateVerify]* (if it is needed)
+         caculate pre_master_secret: combine(Client's private key, Server's public key), this is symmetric key = 1024/2048 bits
+         caculate master_secret: (GMAC or HMAC): PRF(pre_master_secret + "master secret" + ClientHello.random + ServerHello.random) 48 bytes
+         [ChangeCipherSpec]:""
          Finished                     -------->
                                                     NewSessionTicket
                                                   [ChangeCipherSpec]
@@ -50,8 +52,19 @@ __TLS Initial Handshake__
          Application Data             <------->     Application Data
 
 
+master_secret generation in Golang
 
-
+   106  // masterFromPreMasterSecret generates the master secret from the pre-master
+   107  // secret. See RFC 5246, Section 8.1.
+   108  func masterFromPreMasterSecret(version uint16, suite *cipherSuite, preMasterSecret, clientRandom, serverRandom []byte) []byte {
+   109  	seed := make([]byte, 0, len(clientRandom)+len(serverRandom))
+   110  	seed = append(seed, clientRandom...)
+   111  	seed = append(seed, serverRandom...)
+   112  
+   113  	masterSecret := make([]byte, masterSecretLength)
+   114  	prfForVersion(version, suite)(masterSecret, preMasterSecret, masterSecretLabel, seed)
+   115  	return masterSecret
+   116  }
 
 
 
