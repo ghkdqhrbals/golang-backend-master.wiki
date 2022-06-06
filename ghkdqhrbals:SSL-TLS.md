@@ -13,9 +13,14 @@ A,B(user)
 M(message)
 M'(encrypted message)
 
-__TLS Initial Handshake__
+__Where is TLS?__
 
 <img width="624" alt="스크린샷 2022-06-06 오후 4 16 39" src="https://user-images.githubusercontent.com/29156882/172114080-11040953-31bc-4485-bf4b-ef11580b3f89.png">
+
+__TLS Initial Handshake__
+
+<img width="639" alt="스크린샷 2022-06-06 오후 4 18 53" src="https://user-images.githubusercontent.com/29156882/172114584-64a3d33e-59b7-421a-9d26-0796ea68cc60.png">
+
 
 __TLS Session Resumption__
 
