@@ -52,21 +52,13 @@ __TLS Initial Handshake__
          Application Data             <------->     Application Data
 
 
-master_secret generation in Golang
+master_secret generation in [Golang](https://go.dev/src/crypto/tls/prf.go#L145)
 
-   106  // masterFromPreMasterSecret generates the master secret from the pre-master
-      107  // secret. See RFC 5246, Section 8.1.
-      108  func masterFromPreMasterSecret(version uint16, suite *cipherSuite, preMasterSecret, clientRandom, serverRandom []byte) []byte {
-      109  	seed := make([]byte, 0, len(clientRandom)+len(serverRandom))
-      110  	seed = append(seed, clientRandom...)
-      111  	seed = append(seed, serverRandom...)
-      112  
-      113  	masterSecret := make([]byte, masterSecretLength)
-      114  	prfForVersion(version, suite)(masterSecret, preMasterSecret, masterSecretLabel, seed)
-      115  	return masterSecret
-      116  }
+![스크린샷 2022-06-07 오전 12 47 48](https://user-images.githubusercontent.com/29156882/172196735-4d0683c2-d626-469f-9557-b7088398c417.png)
 
+![스크린샷 2022-06-07 오전 12 48 08](https://user-images.githubusercontent.com/29156882/172196759-b6e2d3c8-a814-44c2-a247-4edbd59a9c7a.png)
 
+![스크린샷 2022-06-07 오전 12 48 14](https://user-images.githubusercontent.com/29156882/172196795-22a965c5-4aca-4d16-a20e-fd4c55f1910b.png)
 
 
 # Overall Procedure
@@ -80,6 +72,7 @@ M'(encrypted message)
 
 
 __TLS Session Resumption__
+![스크린샷 2022-06-07 오전 12 47 13](https://user-images.githubusercontent.com/29156882/172196523-39195116-fa5c-44ab-b78c-b52eaaeeff43.png)
 
 <img width="632" alt="스크린샷 2022-06-06 오후 4 20 05" src="https://user-images.githubusercontent.com/29156882/172114506-85909307-0632-4fb7-9355-5ce2065ac882.png">
 
