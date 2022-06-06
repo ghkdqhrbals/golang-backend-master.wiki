@@ -63,16 +63,18 @@ from [TECHSCHOOL](https://www.youtube.com/watch?v=-f4Gbk-U758)
 
 <img width="946" alt="스크린샷 2022-06-05 오후 6 15 46" src="https://user-images.githubusercontent.com/29156882/172043821-306f3847-845b-4140-9dfb-1db00ffe41a8.png">
 
+For __TLS_AES256_GCM_SHA384__, 
+
+1. SHA384 algorithm hashing handshake data in 384 bits.
+2. 384 into 3 blocks(128 bits), and with GCM encryption algorithms Server generate last GMAC(TAG) that also encrypt AEAD.
+
+
+
 <img width="949" alt="스크린샷 2022-06-05 오후 6 23 04" src="https://user-images.githubusercontent.com/29156882/172044053-fd03aa8a-d3cf-4021-b455-2f9c767bc879.png">
 
 <img width="916" alt="스크린샷 2022-06-05 오후 6 23 27" src="https://user-images.githubusercontent.com/29156882/172044058-3cf4b760-c2a4-4cbe-a7ac-bcf55ae2658b.png">
 
 <img width="1018" alt="스크린샷 2022-06-05 오후 6 27 04" src="https://user-images.githubusercontent.com/29156882/172044176-a68941c2-47c2-4025-bae1-33cb92128e90.png">
 
-
-For TLS_AES256_GCM_SHA384, 
-
-1. SHA384 algorithm hashing handshake data in 384 bits.
-2. 384 into 3 blocks(128 bits), and with GCM encryption algorithms Server generate last GMAC(TAG) that also encrypt AEAD.
 
 
