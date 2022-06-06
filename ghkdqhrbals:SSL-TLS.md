@@ -12,9 +12,25 @@ __Where is TLS?__
 
 <img width="624" alt="스크린샷 2022-06-06 오후 4 16 39" src="https://user-images.githubusercontent.com/29156882/172114080-11040953-31bc-4485-bf4b-ef11580b3f89.png">
 
-## Before TLS
-        Server 
+## Before TLS, Server create CSR
 
+[CSR]
+* Country Name : 이것은 두 자로 된 ISO 형식의 국가 코드입니다.
+* State or Province Name : 시 이름을 입력해야 하며 약어를 사용할 수 없습니다.
+* Locality Name : 이 필드는 대부분의 경우 생략이 가능하며 업체가 위치한 곳를 나타냅니다.
+* Organization : 사업자 등록증에 있는 회사명과 일치되는 영문 회사명을 입력하시면 됩니다.
+* Organization Unit : "리눅스 관리팀", "윈도우 관리팀" 등과 같이 업체의 부서를 입력할 수 있습니다.
+* Common Name : 인증받을 도메인 주소를 입력하시면 됩니다.
+
+![스크린샷 2022-06-06 오후 11 22 58](https://user-images.githubusercontent.com/29156882/172180295-9be06b69-8497-4bbe-baf7-d0a7a69cbabd.png)
+
+         Server                               CA
+         [CSR]CSR data + public key + Server's algorithm + sign
+         -------->
+                                              verify
+                                   <-------- [Certificate] CSR + CA public key + CA's algorithm + CA's sign
+
+                                              
 ## TLS Handshake Protocol
 __TLS Initial Handshake__
 
@@ -24,7 +40,7 @@ __TLS Initial Handshake__
          (empty SessionTicket extension)-------->
                                                          [ServerHello]:"TLS version, random number, cipher suite, compression method, session ID(x)"
                                      (empty SessionTicket extension)
-                                                        [Certificate]*:"Certificates from CA, CA's public key, algorithm, etc."
+                                                        [Certificate]*
                                                   [ServerKeyExchange]*:"DHE Server's public key"
                                                  [CertificateRequest]*
                                       <--------      ServerHelloDone
