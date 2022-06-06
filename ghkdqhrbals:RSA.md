@@ -31,7 +31,7 @@ L is an optional label to be associated with the message (the label is the empty
 3. Concatenate! DB = Hash(L) || PS || 0x01 || M
 
 M is the message to be padded.
-[OAEP_encoding_schema svg](https://user-images.githubusercontent.com/29156882/172066157-2665d4b9-9087-424c-9177-1b7cc58fe5ce.png)
+<img width="615"![OAEP_encoding_schema svg](https://user-images.githubusercontent.com/29156882/172066157-2665d4b9-9087-424c-9177-1b7cc58fe5ce.png) alt="스크린샷 2022-06-05 오후 4 29 41" src="https://user-images.githubusercontent.com/29156882/172040377-dc98b9a1-29ca-4db3-8e90-1cdd678f5c1f.png">
 
 
 
