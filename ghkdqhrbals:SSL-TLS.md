@@ -26,8 +26,8 @@ __Where is TLS?__
                                    <-------- [Certificate] CSR + CA public key + CA's algorithm + CA's sign
 
                                               
-## TLS Handshake Protocol
-__TLS Initial Handshake__
+# TLS Handshake Protocol
+## TLS Initial Handshake
 
          Client                                               Server
 
