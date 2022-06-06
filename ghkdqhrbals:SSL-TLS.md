@@ -33,19 +33,20 @@ __Where is TLS?__
 
          [ClientHello]:"TLS versions, random number, cipher suites, ALPNs(http/2), session ID(x)"
          (empty SessionTicket extension)-------->
-                                                         [ServerHello]:"TLS version, Server's random number, cipher suite, compression method, session ID(x)"
+                                                         [ServerHello]:"TLS version, Server's random number, cipher suite, compression method, session ID(o)"
                                      (empty SessionTicket extension)
                                                         [Certificate]*:"RSA public key"
                                                   [ServerKeyExchange]*:"DHE Server's public key"
                                                  [CertificateRequest]* (if it is needed)
                                       <--------     [ServerHelloDone]*:"empty"
-         [Certificate]* (if it is needed)
-         [ClientKeyExchange]:"DHE Client's public key, Client's random number, "
+         [Certificate]* (if it is needed, in here we only describe one way)
+         [ClientKeyExchange]:"DHE Client's public key, Client's random number"
          [CertificateVerify]* (if it is needed)
          caculate pre_master_secret: combine(Client's private key, Server's public key), this is symmetric key = 1024/2048 bits
          generate master_secret: (TLS 1.2 use HMAC): PRF(pre_master_secret + "master secret" + ClientHello.random + ServerHello.random) 48 bytes
-         [ChangeCipherSpec]:""
-         Finished                     -------->
+         ChangeCipherSpec:(Tell server that just from now on, every msg will be encrypted)
+         [Finished]:"master_secret, HASH([ClientHello] ~ [Finished]), string('finished')"
+                                      -------->
                                                     NewSessionTicket
                                                   [ChangeCipherSpec]
                                       <--------             Finished
@@ -68,6 +69,10 @@ implementations of master_secret generation in [Golang](https://go.dev/src/crypt
 * pHash = HMAC(pre_master_secret, A(0)) + HMAC(pre_master_secret, A(1)) + HMAC(pre_master_secret, A(2)) + ...
 (where + indicates concatenation.)
 * master_secret = pHash
+
+## Resume TLS handshake
+
+As public key operation(e.g. RSA) takes such computational resource of server, TLS provides session ID for __shortcut__
 
 
 
