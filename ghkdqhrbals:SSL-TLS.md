@@ -43,7 +43,7 @@ __TLS Initial Handshake__
          [ClientKeyExchange]:"DHE Client's public key, Client's random number, "
          [CertificateVerify]* (if it is needed)
          caculate pre_master_secret: combine(Client's private key, Server's public key), this is symmetric key = 1024/2048 bits
-         caculate master_secret: (GMAC or HMAC): PRF(pre_master_secret + "master secret" + ClientHello.random + ServerHello.random) 48 bytes
+         generate master_secret: (TLS 1.2 use HMAC): PRF(pre_master_secret + "master secret" + ClientHello.random + ServerHello.random) 48 bytes
          [ChangeCipherSpec]:""
          Finished                     -------->
                                                     NewSessionTicket
@@ -52,7 +52,7 @@ __TLS Initial Handshake__
          Application Data             <------->     Application Data
 
 
-master_secret generation in [Golang](https://go.dev/src/crypto/tls/prf.go#L145)
+implementations of master_secret generation in [Golang](https://go.dev/src/crypto/tls/prf.go#L145) with [RFC#5246 Section 5](https://datatracker.ietf.org/doc/html/rfc5246#section-5) and [RFC#2104](https://datatracker.ietf.org/doc/html/rfc2104)
 
 ![스크린샷 2022-06-07 오전 12 47 48](https://user-images.githubusercontent.com/29156882/172196735-4d0683c2-d626-469f-9557-b7088398c417.png)
 
@@ -63,6 +63,15 @@ master_secret generation in [Golang](https://go.dev/src/crypto/tls/prf.go#L145)
 ![스크린샷 2022-06-07 오전 12 49 27](https://user-images.githubusercontent.com/29156882/172196986-35db0b99-5a60-41ed-93fe-fd1543325a70.png)
 
 ![스크린샷 2022-06-07 오전 12 50 20](https://user-images.githubusercontent.com/29156882/172197142-2c0ef9b6-c789-43d9-adff-a4d8fe6431f8.png)
+
+* Here, A(0) = seed = concatenate(Server's random number, Client's random number)
+* pHash = HMAC(pre_master_secret, A(0)) + HMAC(pre_master_secret, A(1)) + HMAC(pre_master_secret, A(2)) + ...
+(where + indicates concatenation.)
+* master_secret = pHash
+
+
+
+Thus, HMAC(pre_master_secret, u0=label )
 
 
 # Overall Procedure
