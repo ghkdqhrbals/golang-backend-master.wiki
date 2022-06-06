@@ -11,18 +11,21 @@ With Ephemeral Key(short live key), A and B can safely send message. So __attack
 __Where is TLS?__
 
 <img width="624" alt="스크린샷 2022-06-06 오후 4 16 39" src="https://user-images.githubusercontent.com/29156882/172114080-11040953-31bc-4485-bf4b-ef11580b3f89.png">
+## Before TLS
+    Server 
 
+## TLS Handshake Protocol
 __TLS Initial Handshake__
 
          Client                                               Server
 
-         __[ClientHello]__:"TLS versions, random number, cipher suites, ALPNs(http/2), session ID(x)"
+         [ClientHello]:"TLS versions, random number, cipher suites, ALPNs(http/2), session ID(x)"
          (empty SessionTicket extension)-------->
-                                                         __[ServerHello]__:"TLS version, random number, cipher suite, compression method, session ID(x)"
+                                                         [ServerHello]:"TLS version, random number, cipher suite, compression method, session ID(x)"
                                      (empty SessionTicket extension)
-                                                        __[Certificate]__*
-                                                  __[ServerKeyExchange]__*
-                                                 __[CertificateRequest]__*
+                                                        [Certificate]*:"Certificates from CA, CA's public key, algorithm, etc."
+                                                  [ServerKeyExchange]*:"DHE Server's public key"
+                                                 [CertificateRequest]*
                                       <--------      ServerHelloDone
          Certificate*
          ClientKeyExchange
