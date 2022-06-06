@@ -16,8 +16,8 @@ __TLS Initial Handshake__
 
          Client                                               Server
 
-__[ClientHello]__:"TLS versions, random number, cipher suites, ALPNs(http/2), session ID(x)"
-(empty SessionTicket extension)-------->
+         __[ClientHello]__:"TLS versions, random number, cipher suites, ALPNs(http/2), session ID(x)"
+         (empty SessionTicket extension)-------->
                                                          __[ServerHello]__:"TLS version, random number, cipher suite, compression method, session ID(x)"
                                      (empty SessionTicket extension)
                                                         __[Certificate]__*
