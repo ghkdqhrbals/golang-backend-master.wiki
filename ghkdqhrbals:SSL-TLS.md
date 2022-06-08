@@ -59,6 +59,7 @@ __Where is TLS?__
 
 
 __Structure of [ClientHello] message__:
+
       uint16 ProtocolVersion;
       opaque Random[32];
       uint8 CipherSuite[2];    /* Cryptographic suite selector */
