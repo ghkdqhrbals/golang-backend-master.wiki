@@ -65,7 +65,7 @@ __Where is TLS?__
               | + psk_key_exchange_modes*
               v + pre_shared_key*       -------->
                                                   ServerHello  ^ Key
-                                                 + key_share*  | Exch      send B: B = g^b (mod p), driven K = A^b (mod p)
+                                                 + key_share*  | Exch      send B: B = g^b (mod p), driven Pre-Shard-Key(PSK) = A^b (mod p)
                                             + pre_shared_key*  v           
                                         {EncryptedExtensions}  ^  Server   send Encrypted message m'=GCM(Key=K,IV=Client's random + Server's random, M=Extensions from Client)
                                         {CertificateRequest*}  v  Params
@@ -73,7 +73,7 @@ __Where is TLS?__
                                          {CertificateVerify*}  | Auth      sign(RSA priv_key, handshake context+certificate)
                                                    {Finished}  v           send HMAC(all handshake)
                                <--------  [Application Data*]
-                driven K = B^a (mod p)
+                driven Pre-Shard-Key(PSK) = B^a (mod p)
               ^ {Certificate*}     
          Auth | {CertificateVerify*}
               v {Finished}             send HMAC(all handshake)
@@ -86,11 +86,62 @@ __Where is TLS?__
                        *  Indicates optional or situation-dependent
                           messages/extensions that are not always sent.
 
-                       {} Indicates messages protected using keys
-                          derived from a [[sender](https://datatracker.ietf.org/doc/html/rfc8446#ref-sender)]_handshake_traffic_secret.
+                       {} Indicates messages protected using key PSK :
 
-                       [] Indicates messages protected using keys
+                       [] Indicates messages protected using key Kn : HKDF
                           derived from [[sender](https://datatracker.ietf.org/doc/html/rfc8446#ref-sender)]_application_traffic_secret_N.
+
+
+## TLS 1.3v PSK->Master Secret 도출과정
+             0
+             |
+             v
+   PSK ->  HKDF-Extract = Early Secret
+             |
+             +-----> Derive-Secret(., "ext binder" | "res binder", "")
+             |                     = binder_key
+             |
+             +-----> Derive-Secret(., "c e traffic", ClientHello)
+             |                     = client_early_traffic_secret
+             |
+             +-----> Derive-Secret(., "e exp master", ClientHello)
+             |                     = early_exporter_master_secret
+             v
+       Derive-Secret(., "derived", "")
+             |
+             v
+   (EC)DHE -> HKDF-Extract = Handshake Secret
+             |
+             +-----> Derive-Secret(., "c hs traffic",
+             |                     ClientHello...ServerHello)
+             |                     = client_handshake_traffic_secret
+             |
+             +-----> Derive-Secret(., "s hs traffic",
+             |                     ClientHello...ServerHello)
+             |                     = server_handshake_traffic_secret
+             v
+       Derive-Secret(., "derived", "")
+             |
+             v
+   0 -> HKDF-Extract = Master Secret
+             |
+             +-----> Derive-Secret(., "c ap traffic",
+             |                     ClientHello...server Finished)
+             |                     = client_application_traffic_secret_0
+             |
+             +-----> Derive-Secret(., "s ap traffic",
+             |                     ClientHello...server Finished)
+             |                     = server_application_traffic_secret_0
+             |
+             +-----> Derive-Secret(., "exp master",
+             |                     ClientHello...server Finished)
+             |                     = exporter_master_secret
+             |
+             +-----> Derive-Secret(., "res master",
+                                   ClientHello...client Finished)
+                                   = resumption_master_secret
+
+## Structures
 
 
 ### Structure of [ClientHello] message 1.3v:
