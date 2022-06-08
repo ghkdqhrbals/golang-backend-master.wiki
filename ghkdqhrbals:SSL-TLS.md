@@ -1,21 +1,12 @@
 # Basics
 
-
 * PRF를 통한 forward secrecy.
 
 * Certificate를 통한 authentication.
 
 * Encrypt ALPN(e.g. http/2) data
 
-
-`Symmetric Key : information leakage when A,B exchange their symmetric key`
-
-`Asymmetric Key : A,B have their own private key. Thus, there is no key leakage`
-
-`However, when A,B encrypt their message with asymmetric encryption algorithm(ECDSA, DES etc.) attacker can collect all the messages and expect their private key`
-
-`With Ephemeral Key(short live key), A and B can safely send message. So __attacker can not collect messages that encrypted with same private key__`
-
+* Handshake/Record Layer/...
 __Where is TLS?__
 
 <img width="624" alt="스크린샷 2022-06-06 오후 4 16 39" src="https://user-images.githubusercontent.com/29156882/172114080-11040953-31bc-4485-bf4b-ef11580b3f89.png">
