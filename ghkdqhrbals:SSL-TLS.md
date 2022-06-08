@@ -14,6 +14,26 @@
 
 ## Before TLS, Server create CSR
 
+1. A -> Certificate Authority 
+
+CSR(Certificate Signing Request) : A's pub_key + identity + sign(A's priv_key,(A's pub_key, identity))
+
+2. Certificate Authority -> A
+
+check A's sign and sign with Certificate Authority's priv_key
+
+A's Certificate : CSR + sign(Certificate Authority's priv_key, content1)
+
+3. A -> B
+
+with A's Certificate
+
+4. B
+
+verify A's Certificate with Certificate Authority's pub_key
+
+Man in the Middle can not replace A's pub_key with their pub_key.
+
 [CSR]
 * Country Name, State or Province Name, Locality Name, Organization, Organization Unit, Common Name
 
@@ -319,63 +339,17 @@ implementations of master_secret generation in [Golang](https://go.dev/src/crypt
 (where + indicates concatenation.)
 * master_secret = pHash
 
-## Resume TLS handshake
-
 As public key operation(e.g. RSA) takes such computational resource of server, TLS provides session ID for __shortcut__
 
 ## TLS Record Protocol
 
 TLS record protocol is a separate sub-protocol which is used to actually __encrypt__ and __transmit__ upper level protocol data such as HTTP
 
-The master secret is “expanded” into more secrets using a PRF in the TLS record protocol
-
-
-
-# Overall Procedure
-A,B(user)
-M(message)
-M'(encrypted message)
-
-
-
-<img width="639" alt="스크린샷 2022-06-06 오후 4 18 53" src="https://user-images.githubusercontent.com/29156882/172114584-64a3d33e-59b7-421a-9d26-0796ea68cc60.png">
-
-
-__TLS Session Resumption__
-![스크린샷 2022-06-07 오전 12 47 13](https://user-images.githubusercontent.com/29156882/172196523-39195116-fa5c-44ab-b78c-b52eaaeeff43.png)
-
-<img width="632" alt="스크린샷 2022-06-06 오후 4 20 05" src="https://user-images.githubusercontent.com/29156882/172114506-85909307-0632-4fb7-9355-5ce2065ac882.png">
-
-
-
-1. A -> Certificate Authority 
-
-CSR(Certificate Signing Request) : A's pub_key + identity + sign(A's priv_key,(A's pub_key, identity))
-
-2. Certificate Authority -> A
-
-check A's sign and sign with Certificate Authority's priv_key
-
-A's Certificate : CSR + sign(Certificate Authority's priv_key, content1)
-
-3. A -> B
-
-with A's Certificate
-
-4. B
-
-verify A's Certificate with Certificate Authority's pub_key
-
-Man in the Middle can not replace A's pub_key with their pub_key.
-
-# Details
+# In Picture
 
 [Chain Of Trust with Certificate Authority] root -> intermediate -> leaf
 
 <img width="460" alt="스크린샷 2022-06-05 오후 3 16 33" src="https://user-images.githubusercontent.com/29156882/172038001-91ad5a3b-3b0c-4b03-9d86-66ba4f091f83.png">
-
-
-
 
 
 
