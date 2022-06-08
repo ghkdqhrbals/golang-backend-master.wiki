@@ -243,9 +243,57 @@ __Where is TLS?__
           } exchange_keys;
       } ClientKeyExchange;
 
+### After TLS Full Handshake
+          Client                                               Server
+                                    <--------      [NewSessionTicket] 다중 티켓 가능
 
 
+      struct {
+          uint32 ticket_lifetime;
+          uint32 ticket_age_add;
+          opaque ticket_nonce<0..255>;       Unique
+          opaque ticket<1..2^16-1>;          PSK identity: we can self-encryption or else(we simply verify ticket with clients extensions)
+          Extension extensions<0..2^16-2>;
+      } NewSessionTicket;
 
+### Resumption with PSK identity(ticket)
+
+          Client                                               Server
+
+         Initial Handshake:
+          ClientHello
+          + key_share               -------->
+                                                          ServerHello
+                                                          + key_share
+                                                {EncryptedExtensions}
+                                                {CertificateRequest*}
+                                                       {Certificate*}
+                                                 {CertificateVerify*}
+                                                           {Finished}
+                                    <--------     [Application Data*]
+          {Certificate*}
+          {CertificateVerify*}
+          {Finished}                -------->
+                                    <--------      [NewSessionTicket]
+          [Application Data]        <------->      [Application Data]
+
+
+         Subsequent Handshake:
+          ClientHello
+          + key_share*
+          + pre_shared_key          -------->
+                                                          ServerHello
+                                                     + pre_shared_key
+                                                         + key_share*
+                                                {EncryptedExtensions}
+                                                           {Finished}
+                                    <--------     [Application Data*]
+          {Finished}                -------->
+          [Application Data]        <------->      [Application Data]
+
+### 0-RTT Data
+
+When clients and servers share a PSK, TLS 1.3 allows clients to send data on the first flight.
 
 
 
