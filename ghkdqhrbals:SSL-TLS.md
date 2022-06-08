@@ -7,7 +7,8 @@
 * Encrypt ALPN(e.g. http/2) data
 
 * Handshake/Record Layer/...
-__Where is TLS?__
+
+### Where is TLS?
 
 <img width="624" alt="스크린샷 2022-06-06 오후 4 16 39" src="https://user-images.githubusercontent.com/29156882/172114080-11040953-31bc-4485-bf4b-ef11580b3f89.png">
 
