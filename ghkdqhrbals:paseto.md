@@ -6,3 +6,4 @@ This run on Application Layer(Unlike TLS tickets)
 ## PASETO(Platform-Agnostic SEcurity TOkens)
 ![스크린샷 2022-06-07 오후 5 47 06](https://user-images.githubusercontent.com/29156882/172351153-45b66a93-0ab9-484d-83e7-28587e99b8b3.png)
 
+![ChaCha20-Poly1305_Encryption svg](https://user-images.githubusercontent.com/29156882/172591797-08bce5fa-e1d6-404e-afae-b45b5b2ce988.png)
