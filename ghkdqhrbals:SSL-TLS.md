@@ -56,6 +56,65 @@ __Where is TLS?__
          Application Data             <------->     Application Data
 
 
+
+
+__Structure of [ClientHello] message__:
+      uint16 ProtocolVersion;
+      opaque Random[32];
+      uint8 CipherSuite[2];    /* Cryptographic suite selector */
+      struct {
+          ProtocolVersion legacy_version = 0x0303;    /* TLS v1.2 */
+          Random random;
+          opaque legacy_session_id<0..32>;
+          CipherSuite cipher_suites<2..2^16-2>;
+          opaque legacy_compression_methods<1..2^8-1>;
+          Extension extensions<8..2^16-1>;
+      } ClientHello;
+
+
+__Structure of [ServerHello] message__:
+      struct {
+          ProtocolVersion legacy_version = 0x0303;    /* TLS v1.2 */
+          Random random;
+          opaque legacy_session_id_echo<0..32>;
+          CipherSuite cipher_suite;
+          uint8 legacy_compression_method = 0;
+          Extension extensions<6..2^16-1>;
+      } ServerHello;
+
+
+    struct {
+        ExtensionType extension_type;
+        opaque extension_data<0..2^16-1>;
+    } Extension;
+
+    enum {
+        server_name(0),                             /* [RFC 6066](https://datatracker.ietf.org/doc/html/rfc6066) */
+        max_fragment_length(1),                     /* [RFC 6066](https://datatracker.ietf.org/doc/html/rfc6066) */
+        status_request(5),                          /* [RFC 6066](https://datatracker.ietf.org/doc/html/rfc6066) */
+        supported_groups(10),                       /* [RFC 8422](https://datatracker.ietf.org/doc/html/rfc8422), 7919 */
+        signature_algorithms(13),                   /* [RFC 8446](https://datatracker.ietf.org/doc/html/rfc8446) */
+        use_srtp(14),                               /* [RFC 5764](https://datatracker.ietf.org/doc/html/rfc5764) */
+        heartbeat(15),                              /* [RFC 6520](https://datatracker.ietf.org/doc/html/rfc6520) */
+        application_layer_protocol_negotiation(16), /* [RFC 7301](https://datatracker.ietf.org/doc/html/rfc7301) */
+        signed_certificate_timestamp(18),           /* [RFC 6962](https://datatracker.ietf.org/doc/html/rfc6962) */
+        client_certificate_type(19),                /* [RFC 7250](https://datatracker.ietf.org/doc/html/rfc7250) */
+        server_certificate_type(20),                /* [RFC 7250](https://datatracker.ietf.org/doc/html/rfc7250) */
+        padding(21),                                /* [RFC 7685](https://datatracker.ietf.org/doc/html/rfc7685) */
+        pre_shared_key(41),                         /* [RFC 8446](https://datatracker.ietf.org/doc/html/rfc8446) */
+        early_data(42),                             /* [RFC 8446](https://datatracker.ietf.org/doc/html/rfc8446) */
+        supported_versions(43),                     /* [RFC 8446](https://datatracker.ietf.org/doc/html/rfc8446) */
+        cookie(44),                                 /* [RFC 8446](https://datatracker.ietf.org/doc/html/rfc8446) */
+        psk_key_exchange_modes(45),                 /* [RFC 8446](https://datatracker.ietf.org/doc/html/rfc8446) */
+        certificate_authorities(47),                /* [RFC 8446](https://datatracker.ietf.org/doc/html/rfc8446) */
+        oid_filters(48),                            /* [RFC 8446](https://datatracker.ietf.org/doc/html/rfc8446) */
+        post_handshake_auth(49),                    /* [RFC 8446](https://datatracker.ietf.org/doc/html/rfc8446) */
+        signature_algorithms_cert(50),              /* [RFC 8446](https://datatracker.ietf.org/doc/html/rfc8446) */
+        key_share(51),                              /* [RFC 8446](https://datatracker.ietf.org/doc/html/rfc8446) */
+        (65535)
+    } ExtensionType;
+
+
 implementations of master_secret generation in [Golang](https://go.dev/src/crypto/tls/prf.go#L145) with [RFC#5246 Section 5](https://datatracker.ietf.org/doc/html/rfc5246#section-5) and [RFC#2104](https://datatracker.ietf.org/doc/html/rfc2104)
 
 ![스크린샷 2022-06-07 오전 12 47 48](https://user-images.githubusercontent.com/29156882/172196735-4d0683c2-d626-469f-9557-b7088398c417.png)
