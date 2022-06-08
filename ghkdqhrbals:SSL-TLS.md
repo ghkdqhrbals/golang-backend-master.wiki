@@ -27,7 +27,7 @@ __Where is TLS?__
 
                                               
 # TLS Handshake Protocol
-## TLS Initial Handshake
+## TLS 1.2v Initial Handshake
 
          Client                                               Server
 
@@ -55,7 +55,40 @@ __Where is TLS?__
                                       <--------           [Finished]:"master_secret, HASH([ServerHello]~[Finished])"
          Application Data             <------->     Application Data
 
+## TLS 1.3v Initial Handshake
 
+         Client                                           Server
+
+         Key  ^ ClientHello
+         Exch | + key_share*
+              | + signature_algorithms*
+              | + psk_key_exchange_modes*
+              v + pre_shared_key*       -------->
+                                                  ServerHello  ^ Key
+                                                 + key_share*  | Exch
+                                            + pre_shared_key*  v
+                                        {EncryptedExtensions}  ^  Server
+                                        {CertificateRequest*}  v  Params
+                                               {Certificate*}  ^
+                                         {CertificateVerify*}  | Auth
+                                                   {Finished}  v
+                               <--------  [Application Data*]
+              ^ {Certificate*}
+         Auth | {CertificateVerify*}
+              v {Finished}              -------->
+                [Application Data]      <------->  [Application Data]
+
+                       +  Indicates noteworthy extensions sent in the
+                          previously noted message.
+
+                       *  Indicates optional or situation-dependent
+                          messages/extensions that are not always sent.
+
+                       {} Indicates messages protected using keys
+                          derived from a [[sender](https://datatracker.ietf.org/doc/html/rfc8446#ref-sender)]_handshake_traffic_secret.
+
+                       [] Indicates messages protected using keys
+                          derived from [[sender](https://datatracker.ietf.org/doc/html/rfc8446#ref-sender)]_application_traffic_secret_N.
 
 
 ### Structure of [ClientHello] message:
@@ -123,13 +156,16 @@ __Where is TLS?__
               case dh_anon:
                   ServerDHParams params;
               case dhe_dss:
+              
+              /* 우리는 DHE_RSA 사용할 것임. */
               case dhe_rsa:
-                  ServerDHParams params;
+                  ServerDHParams params; <- have (Y, g, p) Y = g^a (mod p)
                   digitally-signed struct {
                       opaque client_random[32];
                       opaque server_random[32];
                       ServerDHParams params;
                   } signed_params;
+
               case rsa:
               case dh_dss:
               case dh_rsa:
@@ -150,7 +186,7 @@ __Where is TLS?__
               case dh_dss:
               case dh_rsa:
               case dh_anon:
-                  ClientDiffieHellmanPublic;
+                  ClientDiffieHellmanPublic; <- have (Z) Z = g^b (mod p)
           } exchange_keys;
       } ClientKeyExchange;
 
