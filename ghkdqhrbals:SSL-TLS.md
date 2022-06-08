@@ -156,33 +156,8 @@ __Where is TLS?__
       } NewSessionTicket;
 
 ### Resumption with PSK identity(ticket)
-`as
-asdfawefx
-Clinet
-`
+
           Client                                               Server
-
-         Initial Handshake:
-          ClientHello
-          + signature_algorithms*
-          + psk_key_exchange_modes*
-          + pre_shared_key*
-          + key_share               -------->
-                                                          ServerHello
-                                                          + key_share
-                                                {EncryptedExtensions}
-                                                {CertificateRequest*}
-                                                       {Certificate*}
-                                                 {CertificateVerify*}
-                                                           {Finished}
-                                    <--------     [Application Data*]
-          {Certificate*}
-          {CertificateVerify*}
-          {Finished}                -------->
-                                    <--------      [NewSessionTicket]
-          [Application Data]        <------->      [Application Data]
-
-
          Subsequent Handshake:
           ClientHello
           + key_share*
@@ -195,10 +170,34 @@ Clinet
                                     <--------     [Application Data*]
           {Finished}                -------->
           [Application Data]        <------->      [Application Data]
-`
+
 ### 0-RTT Data
 
 When clients and servers share a PSK, TLS 1.3 allows clients to send data on the first flight.
+
+Client's encrypted Application Data is not forward secret!!!(변경되지 않음)
+
+         Client                                               Server
+
+         ClientHello
+         + early_data
+         + key_share*
+         + psk_key_exchange_modes
+         + pre_shared_key
+         (Application Data*)     -------->
+                                                         ServerHello
+                                                    + pre_shared_key
+                                                        + key_share*
+                                               {EncryptedExtensions}
+                                                       + early_data*
+                                                          {Finished}
+                                 <--------       [Application Data*]
+         (EndOfEarlyData)
+         {Finished}              -------->
+         [Application Data]      <------->        [Application Data]
+
+               () Indicates messages protected using keys
+                  derived from a client_early_traffic_secret.
 
 
 
