@@ -6,7 +6,7 @@
 
 * Encrypt ALPN(e.g. http/2) data
 
-* Handshake/Record Layer/...
+* Handshake/Record/... Layers
 
 ### Where is TLS?
 
