@@ -141,9 +141,65 @@ __Where is TLS?__
                                           ClientHello...client Finished)
                                           = resumption_master_secret
 
+
+### After TLS Full Handshake
+          Client                                               Server
+                                    <--------      [NewSessionTicket] 다중 티켓 가능
+
+
+      struct {
+          uint32 ticket_lifetime;
+          uint32 ticket_age_add;
+          opaque ticket_nonce<0..255>;       Unique
+          opaque ticket<1..2^16-1>;          PSK identity: we can self-encryption or else(we simply verify ticket with clients extensions)
+          Extension extensions<0..2^16-2>;
+      } NewSessionTicket;
+
+### Resumption with PSK identity(ticket)
+`
+          Client                                               Server
+
+         Initial Handshake:
+          ClientHello
+          + signature_algorithms*
+          + psk_key_exchange_modes*
+          + pre_shared_key*
+          + key_share               -------->
+                                                          ServerHello
+                                                          + key_share
+                                                {EncryptedExtensions}
+                                                {CertificateRequest*}
+                                                       {Certificate*}
+                                                 {CertificateVerify*}
+                                                           {Finished}
+                                    <--------     [Application Data*]
+          {Certificate*}
+          {CertificateVerify*}
+          {Finished}                -------->
+                                    <--------      [NewSessionTicket]
+          [Application Data]        <------->      [Application Data]
+
+
+         Subsequent Handshake:
+          ClientHello
+          + key_share*
+          + pre_shared_key          -------->
+                                                          ServerHello
+                                                     + pre_shared_key
+                                                         + key_share*
+                                                {EncryptedExtensions}
+                                                           {Finished}
+                                    <--------     [Application Data*]
+          {Finished}                -------->
+          [Application Data]        <------->      [Application Data]
+`
+### 0-RTT Data
+
+When clients and servers share a PSK, TLS 1.3 allows clients to send data on the first flight.
+
+
+
 ## Structures
-
-
 ### Structure of [ClientHello] message 1.3v:
 
       uint16 ProtocolVersion;
@@ -242,59 +298,6 @@ __Where is TLS?__
                   ClientDiffieHellmanPublic; <- have (Z) Z = g^b (mod p)
           } exchange_keys;
       } ClientKeyExchange;
-
-### After TLS Full Handshake
-          Client                                               Server
-                                    <--------      [NewSessionTicket] 다중 티켓 가능
-
-
-      struct {
-          uint32 ticket_lifetime;
-          uint32 ticket_age_add;
-          opaque ticket_nonce<0..255>;       Unique
-          opaque ticket<1..2^16-1>;          PSK identity: we can self-encryption or else(we simply verify ticket with clients extensions)
-          Extension extensions<0..2^16-2>;
-      } NewSessionTicket;
-
-### Resumption with PSK identity(ticket)
-
-          Client                                               Server
-
-         Initial Handshake:
-          ClientHello
-          + key_share               -------->
-                                                          ServerHello
-                                                          + key_share
-                                                {EncryptedExtensions}
-                                                {CertificateRequest*}
-                                                       {Certificate*}
-                                                 {CertificateVerify*}
-                                                           {Finished}
-                                    <--------     [Application Data*]
-          {Certificate*}
-          {CertificateVerify*}
-          {Finished}                -------->
-                                    <--------      [NewSessionTicket]
-          [Application Data]        <------->      [Application Data]
-
-
-         Subsequent Handshake:
-          ClientHello
-          + key_share*
-          + pre_shared_key          -------->
-                                                          ServerHello
-                                                     + pre_shared_key
-                                                         + key_share*
-                                                {EncryptedExtensions}
-                                                           {Finished}
-                                    <--------     [Application Data*]
-          {Finished}                -------->
-          [Application Data]        <------->      [Application Data]
-
-### 0-RTT Data
-
-When clients and servers share a PSK, TLS 1.3 allows clients to send data on the first flight.
-
 
 
 implementations of master_secret generation in [Golang](https://go.dev/src/crypto/tls/prf.go#L145) with [RFC#5246 Section 5](https://datatracker.ietf.org/doc/html/rfc5246#section-5) and [RFC#2104](https://datatracker.ietf.org/doc/html/rfc2104)
