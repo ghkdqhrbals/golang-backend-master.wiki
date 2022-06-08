@@ -55,27 +55,29 @@ __Where is TLS?__
                                       <--------           [Finished]:"master_secret, HASH([ServerHello]~[Finished])"
          Application Data             <------->     Application Data
 
-## TLS 1.3v Initial Handshake
+## TLS 1.3v Handshake [RFC#8446](https://datatracker.ietf.org/doc/html/rfc8446#section-4.4.4)
 
          Client                                           Server
 
          Key  ^ ClientHello
-         Exch | + key_share*
+         Exch | + key_share*         send A,g,p: A = g^a (mod p)
               | + signature_algorithms*
               | + psk_key_exchange_modes*
               v + pre_shared_key*       -------->
                                                   ServerHello  ^ Key
-                                                 + key_share*  | Exch
-                                            + pre_shared_key*  v
-                                        {EncryptedExtensions}  ^  Server
+                                                 + key_share*  | Exch      send B: B = g^b (mod p), driven K = A^b (mod p)
+                                            + pre_shared_key*  v           
+                                        {EncryptedExtensions}  ^  Server   send Encrypted message m'=GCM(Key=K,IV=Client's random + Server's random, M=Extensions from Client)
                                         {CertificateRequest*}  v  Params
-                                               {Certificate*}  ^
-                                         {CertificateVerify*}  | Auth
-                                                   {Finished}  v
+                                               {Certificate*}  ^           Server's pub_key, sign, CAs' pub_key, signs
+                                         {CertificateVerify*}  | Auth      sign(RSA priv_key, handshake context+certificate)
+                                                   {Finished}  v           send HMAC(all handshake)
                                <--------  [Application Data*]
-              ^ {Certificate*}
+                driven K = B^a (mod p)
+              ^ {Certificate*}     
          Auth | {CertificateVerify*}
-              v {Finished}              -------->
+              v {Finished}             send HMAC(all handshake)
+                                        -------->
                 [Application Data]      <------->  [Application Data]
 
                        +  Indicates noteworthy extensions sent in the
@@ -91,7 +93,7 @@ __Where is TLS?__
                           derived from [[sender](https://datatracker.ietf.org/doc/html/rfc8446#ref-sender)]_application_traffic_secret_N.
 
 
-### Structure of [ClientHello] message:
+### Structure of [ClientHello] message 1.3v:
 
       uint16 ProtocolVersion;
       opaque Random[32];
@@ -106,7 +108,7 @@ __Where is TLS?__
       } ClientHello;
 
 
-### Structure of [ServerHello] message:
+### Structure of [ServerHello] message 1.3v:
 
       struct {
           ProtocolVersion legacy_version = 0x0303;    /* TLS v1.2 */
