@@ -58,7 +58,7 @@ __Where is TLS?__
 
 
 
-__Structure of [ClientHello] message__:
+### Structure of [ClientHello] message:
 
       uint16 ProtocolVersion;
       opaque Random[32];
@@ -73,10 +73,11 @@ __Structure of [ClientHello] message__:
       } ClientHello;
 
 
-__Structure of [ServerHello] message__:
+### Structure of [ServerHello] message:
+
       struct {
           ProtocolVersion legacy_version = 0x0303;    /* TLS v1.2 */
-          Random random;
+          Random random; /* 32 bytes! */
           opaque legacy_session_id_echo<0..32>;
           CipherSuite cipher_suite;
           uint8 legacy_compression_method = 0;
@@ -114,6 +115,49 @@ __Structure of [ServerHello] message__:
         key_share(51),                              /* [RFC 8446](https://datatracker.ietf.org/doc/html/rfc8446) */
         (65535)
     } ExtensionType;
+
+### Structure of [ServerKeyExchange] message:
+
+      struct {
+          select (KeyExchangeAlgorithm) {
+              case dh_anon:
+                  ServerDHParams params;
+              case dhe_dss:
+              case dhe_rsa:
+                  ServerDHParams params;
+                  digitally-signed struct {
+                      opaque client_random[32];
+                      opaque server_random[32];
+                      ServerDHParams params;
+                  } signed_params;
+              case rsa:
+              case dh_dss:
+              case dh_rsa:
+                  struct {} ;
+                 /* message is omitted for rsa, dh_dss, and dh_rsa */
+              /* may be extended, e.g., for ECDH -- see [[TLSECC](https://datatracker.ietf.org/doc/html/rfc5246#ref-TLSECC)] */
+          };
+      } ServerKeyExchange;
+
+### [ClientKeyExchange]
+
+      struct {
+          select (KeyExchangeAlgorithm) {
+              case rsa:
+                  EncryptedPreMasterSecret;
+              case dhe_dss:
+              case dhe_rsa:
+              case dh_dss:
+              case dh_rsa:
+              case dh_anon:
+                  ClientDiffieHellmanPublic;
+          } exchange_keys;
+      } ClientKeyExchange;
+
+
+
+
+
 
 
 implementations of master_secret generation in [Golang](https://go.dev/src/crypto/tls/prf.go#L145) with [RFC#5246 Section 5](https://datatracker.ietf.org/doc/html/rfc5246#section-5) and [RFC#2104](https://datatracker.ietf.org/doc/html/rfc2104)
