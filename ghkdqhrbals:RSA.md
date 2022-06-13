@@ -14,7 +14,24 @@ Adaptive here means we choose the following ciphertext based on information deri
 
 Remind that 
 
-c(m) = m^e (mod n), m(c) = c^d (mod n)
+c(m) = m^e (mod n)
+
+c^d (mod n)
+
+= m^ed (mod n), 'd = (k*Φ(n)+1)/e = (k*Φ(pq)+1)/e = (k*Φ(q)*Φ(q)+1)/e = (k*(p-1)*(q-1)+1)/e'
+
+= m^(k*(p-1)*(q-1)+1) (mod n)
+
+= [(m (mod n)) * m^(k*(p-1)*(q-1)) (mod n)] (mod n)
+
+'m^(k*(p-1)*(q-1)) (mod p) = 1 (mod p)'
+
+'m^(k*(p-1)*(q-1)) (mod q) = 1 (mod q)'
+
+= 
+
+
+m(c) = c^d (mod n)
 
 For example
 1. A send c = encrypt(m,B's pub_key:n,e) to B
