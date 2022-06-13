@@ -14,7 +14,7 @@ Adaptive here means we choose the following ciphertext based on information deri
 
 Remind that 
 
-c(m) = m^e (mod n)
+**c(m) = m^e (mod n)**
 
 c^d (mod n)
 
@@ -34,7 +34,7 @@ Thus, M=m^(k*(p-1)*(q-1)), M (mod n) ≡ 1,
 
 n should be larger than m. So we can get m from m (mod n)
 
-To summary, m(c) = c^d (mod n)
+To summary, **m(c) = c^d (mod n)**
 
 For example
 1. A send c = encrypt(m,B's pub_key:n,e) to B
