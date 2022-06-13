@@ -27,13 +27,9 @@ c^d (mod n)
 'm^(k*(p-1)*(q-1)) (mod p) = 1 (mod p)' && 'm^(k*(p-1)*(q-1)) (mod q) = 1 (mod q)'
 
 x ≡ a (mod m) and x ≡ a(mod n) implies x ≡ a (mod mn) if m and n are two relative prime positive integers.
-
 Thus, M=m^(k*(p-1)*(q-1)), M (mod n) ≡ 1, 
-
 ≡ m (mod n)
-
 n should be larger than m. So we can get m from m (mod n)
-
 To summary, **m(c) = c^d (mod n)**
 
 For example
