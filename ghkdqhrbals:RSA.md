@@ -18,11 +18,11 @@ Remind that
 
 c^d (mod n)
 
-= m^ed (mod n)[1]  'd = (k*Φ(n)+1)/e = (k*Φ(pq)+1)/e = (k*Φ(q)*Φ(q)+1)/e = (k*(p-1)*(q-1)+1)/e'
+= m^ed (mod n)_**[1]**_  'd = (k*Φ(n)+1)/e = (k*Φ(pq)+1)/e = (k*Φ(q)*Φ(q)+1)/e = (k*(p-1)*(q-1)+1)/e'
 
-= m^(k*(p-1)*(q-1)+1) (mod n)[2]
+= m^(k*(p-1)*(q-1)+1) (mod n)_**[2]**_
 
-= [(m (mod n)) * m^(k*(p-1)*(q-1)) (mod n)] (mod n)[3]
+= [(m (mod n)) * m^(k*(p-1)*(q-1)) (mod n)] (mod n)_**[3]**_
 
 'm^(k*(p-1)*(q-1)) (mod p) = 1 (mod p)' && 'm^(k*(p-1)*(q-1)) (mod q) = 1 (mod q)'
 
@@ -30,7 +30,7 @@ x ≡ a (mod m) and x ≡ a(mod n) implies x ≡ a (mod mn) if m and n are two r
 
 Thus, M=m^(k*(p-1)*(q-1)), M (mod n) ≡ 1, 
 
-≡ m (mod n)[4]
+≡ m (mod n)_**[4]**_
 
 n should be larger than m. So we can get m from m (mod n)
 
