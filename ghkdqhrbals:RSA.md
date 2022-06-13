@@ -36,7 +36,7 @@ n should be larger than m. So we can get m from m (mod n)
 
 To summary, **m(c) = c^d (mod n)**
 
-For example
+In actual message exchange.
 1. A send c = encrypt(m,B's pub_key:n,e) to B
 2. B get m = decrypt(c,B's priv_key:d)
 3. Here 'Me' seize c. and send c' = c * r^e(r:arbitrary value) to B.
