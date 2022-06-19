@@ -1,12 +1,12 @@
 We use multiple service to automatically deploy our service   
-Service|Role
--------|--------
-AWS-Elastic Kubernetes Service|내용 2
-AWS-Elastic Container Registry|내용 10
-AWS-Relational Database Service|내용 6
-AWS-secrets-manager|내용 10
-AWS-Route-53|내용 10
-AWS-Identity and Access Management|내용 10
+|Service|
+|-------|--------
+|AWS-Elastic Kubernetes Service|
+|AWS-Elastic Container Registry|
+|AWS-Relational Database Service|
+|AWS-secrets-manager|
+|AWS-Route-53|
+|AWS-Identity and Access Management|
 
  
 ```yaml
