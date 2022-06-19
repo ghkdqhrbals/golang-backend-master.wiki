@@ -1,6 +1,6 @@
 We use multiple service to automatically deploy our service   
 |Service|
-|-------|--------
+|-------|
 |AWS-Elastic Kubernetes Service|
 |AWS-Elastic Container Registry|
 |AWS-Relational Database Service|
