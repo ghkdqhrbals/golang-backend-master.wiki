@@ -8,6 +8,8 @@
 * [Digital Signature](https://github.com/ghkdqhrbals/simplebank/wiki/ghkdqhrbals:Digital-Signature)
 * [RSA key generation and RSA-PSS, RSA-OAEP](https://github.com/ghkdqhrbals/simplebank/wiki/ghkdqhrbals:RSA)
 * [ECC](https://github.com/ghkdqhrbals/simplebank/wiki/ghkdqhrbals:ECC-encryption)
+* [REST/JSON-RPC/gRPC](https://github.com/ghkdqhrbals/golang-backend-master/wiki/REST,-JSON-RPC,-and-gRPC)
+
 ## Utils
 * [Git](https://github.com/ghkdqhrbals/simplebank/wiki/ghkdqhrbals:github_usage)
 * [Gin](https://github.com/ghkdqhrbals/simplebank/wiki/ghkdqhrbals:gin)
